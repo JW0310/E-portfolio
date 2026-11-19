@@ -362,13 +362,34 @@ export async function createAtlasScene({live=false}={}) {
     }
   }
 
-  function renderAt(seconds,ambientSeconds=0) {
+  // Free camera for the street-level dive: the itinerary stays at the end of the
+  // opening flight while the caller drives position, heading and field of view.
+  const POSE=-1;
+  function placePose({x,y,z,yaw,pitch,fov,near=12}) {
+    const tilt=Math.max(-1.55,Math.min(1.5,pitch)), flat=Math.cos(tilt);
+    camera.position.set(x,y,z);
+    camera.up.set(0,1,0);
+    camera.lookAt(x+Math.sin(yaw)*flat,y+Math.sin(tilt),z-Math.cos(yaw)*flat);
+    if(camera.near!==near){camera.near=near;}
+    frameCamera(fov);
+    sky.position.copy(camera.position);
+  }
+
+  function renderAt(seconds,ambientSeconds=0,pose) {
     if(renderer.getContext().isContextLost())throw new Error('Contexte WebGL perdu');
     const t=Math.max(0,Math.min(DURATION,Number(seconds)||0));
-    const storyChanged=t!==lastStoryTime;
-    if(storyChanged) {
-      setStoryTime(t);
-      lastStoryTime=t;
+    let storyChanged;
+    if(pose) {
+      if(lastStoryTime!==POSE){setStoryTime(INTRO);lastStoryTime=POSE;}
+      placePose(pose);
+      storyChanged=true;
+    } else {
+      storyChanged=t!==lastStoryTime;
+      if(storyChanged) {
+        if(camera.near!==45){camera.near=45;camera.updateProjectionMatrix();}
+        setStoryTime(t);
+        lastStoryTime=t;
+      }
     }
     const skyline=lighting.skylineWeight.value;
     const clock=live?ambientSeconds:t;
@@ -441,7 +462,8 @@ export async function createAtlasScene({live=false}={}) {
       buildings:city.buildingCount,
       legs:course.legs.map(leg=>Math.round(leg.length)),
       bounds:course.overview.getSize(new T.Vector3()).toArray(),
-      stops:course.stops.map(point=>point.toArray())
+      stops:course.stops.map(point=>point.toArray()),
+      introSeconds:INTRO
     }
   };
 }

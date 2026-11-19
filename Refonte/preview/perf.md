@@ -18,6 +18,8 @@ Usage : `node Refonte/preview/perf-cdp.mjs <url> <dossier-captures> <arrêt>…`
 | | | | | Vitrine | 101,6 | 16,8 ms | 17,7 ms |
 | | | | | Sas | 120 | 9,3 ms | 9,4 ms |
 
+| Accueil, plongée et calques | 11,5 s | 67 | 26,3 Mo | Défilement continu de 30 s | 99 en moyenne | 16,8 ms | 116,7 ms (2 images au-delà de 33 ms) |
+
 **Lecture.** Sur cette machine, tout est fluide sauf l’arrivée de Projets (rue avec circulation et arbres) : environ 54 images par seconde. C’est le point de départ pour fixer un budget d’objets. Les intérieurs tiennent la cadence maximale de l’écran.
 
 **Limites.** Un seul ordinateur haut de gamme. Le chargement de l’Accueil (11 s à froid) est long et demande un écran d’attente ou un chargement progressif. Rien n’est mesuré sur ordinateur modeste, sur téléphone physique ni en défilement actif. Ces trois mesures restent à faire.

@@ -247,7 +247,8 @@ export async function createStreet({low=false,dashboard,initialProgress=0,chapte
       }
     }
     renderer.info.reset();
-    renderer.render(scene,camera);
+    if(chapter?.render)chapter.render(renderer,scene,camera,progress);
+    else renderer.render(scene,camera);
     current=p;
     currentProgress=progress;
   }

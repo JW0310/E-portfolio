@@ -6,6 +6,9 @@ Première exploration du 6 novembre 2026 pour le portfolio de Justin Walme. L’
 
 Le [brief de reprise WebGL à hauteur de rue](05-brief-rues-webgl.md) rassemble la direction, le premier prototype et les repères techniques pour reprendre le projet dans un nouveau chat.
 
+## Proposition en cours
+[Accueil · plongée puis calques](preview/accueil-plongee/README.md) : la plongée de La Défense jusqu'à la rue, puis la rue qui se transforme en calques. Aperçu : http://127.0.0.1:8791/Refonte/preview/accueil-plongee/ (en attente de validation).
+
 ## Consulter
 
 **[Ouvrir le portfolio Atlas](index.html).** Sur ordinateur compatible, le décor V5 est rendu en direct avec Three.js. Les voitures, la péniche, les reflets et certaines fenêtres évoluent même à l’arrêt. Le scroll et les flèches pilotent la même caméra, de la skyline à la vue satellite. Chaque arrêt affiche un aperçu qui ouvre sa page dédiée.
