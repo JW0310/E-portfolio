@@ -7,6 +7,9 @@ Première exploration du 6 novembre 2026 pour le portfolio de Justin Walme. L’
 Le [brief de reprise WebGL à hauteur de rue](05-brief-rues-webgl.md) rassemble la direction, le premier prototype et les repères techniques pour reprendre le projet dans un nouveau chat.
 
 ## Proposition en cours
+[Accueil · gare de La Défense](preview/gare/README.md) : direction retenue après la plongée, parvis, hall Cœur Transport, tableau des départs et train dont la carte de ligne sert de menu. Aperçu : http://127.0.0.1:8791/Refonte/preview/gare/ (en attente de validation).
+
+Précédente proposition, non retenue :
 [Accueil · plongée puis calques](preview/accueil-plongee/README.md) : la plongée de La Défense jusqu'à la rue, puis la rue qui se transforme en calques. Aperçu : http://127.0.0.1:8791/Refonte/preview/accueil-plongee/ (en attente de validation).
 
 ## Consulter

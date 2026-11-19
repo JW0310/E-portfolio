@@ -20,6 +20,10 @@ Usage : `node Refonte/preview/perf-cdp.mjs <url> <dossier-captures> <arrêt>…`
 
 | Accueil, plongée et calques | 11,5 s | 67 | 26,3 Mo | Défilement continu de 30 s | 99 en moyenne | 16,8 ms | 116,7 ms (2 images au-delà de 33 ms) |
 
+| Gare de La Défense | 10,7 s | 31 | 6,7 Mo | Défilement continu de 20 s | 120 | 9,3 ms | 9,4 ms (aucune image au-delà de 33 ms) |
+
 **Lecture.** Sur cette machine, tout est fluide sauf l’arrivée de Projets (rue avec circulation et arbres) : environ 54 images par seconde. C’est le point de départ pour fixer un budget d’objets. Les intérieurs tiennent la cadence maximale de l’écran.
+
+Note : deux premiers essais du défilement de la gare ont été faussés par une mise en veille de la fenêtre de test (une image de plusieurs minutes), alors que le 95e centile restait à 9,3 ms. Le troisième essai, sans veille, donne les valeurs ci-dessus.
 
 **Limites.** Un seul ordinateur haut de gamme. Le chargement de l’Accueil (11 s à froid) est long et demande un écran d’attente ou un chargement progressif. Rien n’est mesuré sur ordinateur modeste, sur téléphone physique ni en défilement actif. Ces trois mesures restent à faire.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d1b29">
+  <title>Accueil — Gare de La Défense · Justin Walme</title>
+  <link rel="icon" href="../../assets/atlas/jstn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../projets/preview.css">
+  <link rel="stylesheet" href="gare.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body class="gare-page">
+  <a class="skip" href="#destinations">Aller aux destinations</a>
+  <main class="walk" id="parcours" data-renderer="poster" data-stop="parvis" aria-label="De La Défense au train">
+    <div class="stage">
+      <div class="scenery" aria-hidden="true">
+        <picture>
+          <source id="poster-mobile" media="(max-aspect-ratio: 4/5)" srcset="assets/mobile-parvis-jour.webp">
+          <img id="poster" src="assets/parvis-jour.webp" alt="" fetchpriority="high">
+        </picture>
+        <div id="scene"></div>
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div id="hot" class="hot-layer"></div>
+      <header class="masthead">
+        <a class="atlas-link" href="../../#accueil"><span class="arrow" aria-hidden="true">←</span> Atlas</a>
+        <div class="light">
+          <div class="light-picker" role="group" aria-label="Lumière">
+            <button type="button" data-light="cycle" aria-pressed="true">Cycle</button>
+            <button type="button" data-light="jour" aria-pressed="false">Jour</button>
+            <button type="button" data-light="nuit" aria-pressed="false">Nuit</button>
+          </div>
+          <span id="phase" class="phase">Cycle Atlas · 120 s</span>
+        </div>
+      </header>
+      <div class="foot">
+        <div class="intro" id="contenu">
+          <p id="place" class="place">Parvis de La Défense · Entrée Calder-Miró</p>
+          <h1>À travers<br>la donnée<span>.</span></h1>
+          <p class="hint"><span id="step-arrow" aria-hidden="true">↓</span><span id="hint">Défiler pour descendre</span></p>
+        </div>
+        <nav class="chips" id="chips" aria-label="Choisir une destination">
+          <a href="../../motion/atlas-interface/profil.html">Profil</a>
+          <a href="../../motion/atlas-interface/passions.html">Passions</a>
+          <a href="../../motion/atlas-interface/valeur.html">Valeur</a>
+          <a href="../../motion/atlas-interface/competences.html">Compétences</a>
+          <a href="../../motion/atlas-interface/parcours.html">Parcours</a>
+          <a href="../projets/">Projets</a>
+          <a href="../../../index.html#contact">Contact</a>
+        </nav>
+        <nav class="stops" aria-label="Étapes du parcours">
+          <div class="route-line" aria-hidden="true"><i id="progress"></i></div>
+          <a href="#parvis" data-stop="parvis" aria-current="step">Parvis</a>
+          <a href="#hall" data-stop="hall">Hall</a>
+          <a href="#tableau" data-stop="tableau">Tableau</a>
+          <a href="#quai" data-stop="quai">Quai</a>
+          <a href="#train" data-stop="train">Voiture</a>
+        </nav>
+      </div>
+      <span id="mode" class="sr-only" role="status"></span>
+    </div>
+  </main>
+  <nav id="destinations" class="sr-only" aria-label="Destinations du site">
+    <ul>
+      <li><a href="../../motion/atlas-interface/profil.html">Profil</a></li>
+      <li><a href="../../motion/atlas-interface/passions.html">Passions</a></li>
+      <li><a href="../../motion/atlas-interface/valeur.html">Valeur</a></li>
+      <li><a href="../../motion/atlas-interface/competences.html">Compétences</a></li>
+      <li><a href="../../motion/atlas-interface/parcours.html">Parcours</a></li>
+      <li><a href="../projets/">Projets</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</body>
+</html>
