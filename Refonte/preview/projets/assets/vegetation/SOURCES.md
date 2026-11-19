@@ -1,0 +1,11 @@
+# Sources des arbres de rue
+
+Les sept sujets de la rue utilisent un arbre composite d’inspiration urbaine. La silhouette et les fourches proviennent d’un modèle de *Burkea africana*. L’écorce de sycomore et les feuilles d’érable photographiées lui donnent l’aspect d’un feuillu de rue. Les trois sources sont sous [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+| Ressource dans l’aperçu | Source et auteur | Adaptation |
+| --- | --- | --- |
+| `arbre-rue.glb`, `arbre-rue-reduit.glb` | [Tree Small 02](https://polyhaven.com/a/tree_small_02), Rico Cilliers, Poly Haven. [Manifeste officiel](https://api.polyhaven.com/files/tree_small_02) et [export glTF 1K](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/tree_small_02/tree_small_02_1k.gltf). | Tronc et branches simplifiés, allongement du fût et resserrement de la couronne. Les rameaux fins reprennent les axes du maillage d’origine. Chaque feuille est orientée par son pétiole, sur une branche reliée au tronc. Le feuillage utilise des plans découpés par un masque alpha avec deux densités. |
+| `ecorce-couleur.jpg`, `ecorce-normale.jpg` | [Japanese Sycamore](https://polyhaven.com/a/japanese_sycamore), Charlotte Baglioni, Poly Haven. [Couleur 1K](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/japanese_sycamore/japanese_sycamore_diff_1k.jpg) et [normales OpenGL 1K](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/japanese_sycamore/japanese_sycamore_nor_gl_1k.jpg). | Cartes ramenées à 256 × 512. Teinte de l’écorce atténuée pour l’éclairage de la rue. |
+| `feuille-erable.png` | [paramecij’s vegetation base texture pack](https://opengameart.org/content/paramecijs-vegetation-base-texture-pack), para, OpenGameArt. [Photographie `vegetation_leaf_maple_01.png`](https://opengameart.org/sites/default/files/vegetation_leaf_maple_01.png). | Feuille recadrée à 256 × 256. Teinte et luminosité ajustées. Le masque alpha élargit légèrement le pétiole pour le garder lisible lorsque la feuille s’éloigne. |
+
+Les deux GLB partagent les trois textures locales. Le réglage bureau charge 813 ko et utilise 15 197 triangles par arbre de près, puis 9 897 triangles à partir de 25 m. Le réglage réduit charge 343 ko et affiche 6 281 triangles par arbre. Les sept placements réutilisent les géométries et les matériaux du modèle chargé.

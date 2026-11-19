@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>À travers la donnée · Atlas</title>
+<style>
+@font-face { font-family:Manrope; src:url("fonts/manrope.woff2") format("woff2"); font-weight:400 800; font-display:block; }
+* { box-sizing:border-box; }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#061321; color:#edf3ff; }
+body { font-family:Manrope,sans-serif; }
+canvas { display:block; width:100%; height:100%; }
+.shade { position:absolute; inset:0; background:linear-gradient(0deg,#06121edc,transparent 29%),linear-gradient(180deg,#06121e6b,transparent 19%); pointer-events:none; }
+.signature { position:absolute; top:4.5%; left:4.8%; color:#a6c9ea; font-size:.78vw; font-weight:800; letter-spacing:.22em; }
+.signature::before { content:""; display:inline-block; width:.47vw; height:.47vw; background:#9ebef1; margin-right:.7vw; }
+</style>
+</head>
+<body>
+<div class="shade"></div>
+<div class="signature">ATLAS / JUSTIN WALME</div>
+<script type="module" src="motion.mjs"></script>
+</body>
+</html>

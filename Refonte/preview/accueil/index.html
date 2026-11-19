@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d1b29">
+  <title>Accueil — À travers la donnée · Justin Walme</title>
+  <link rel="icon" href="../../assets/atlas/jstn.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../projets/preview.css">
+  <link rel="stylesheet" href="accueil.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body class="workshop-page">
+  <a class="skip" href="../../motion/atlas-interface/accueil.html#contenu" data-read>Lire la démarche</a>
+  <main class="walk" id="parcours" data-renderer="poster" data-stop="rue" aria-label="De la rue à l’Atelier du Trait">
+    <div class="stage">
+      <div class="scenery" aria-hidden="true">
+        <picture>
+          <source id="poster-mobile" media="(max-aspect-ratio: 4/5)" srcset="assets/mobile-rue-jour.webp">
+          <img id="poster" src="assets/rue-jour.webp" alt="" fetchpriority="high">
+        </picture>
+        <div id="scene"></div>
+      </div>
+      <div class="scrim" aria-hidden="true"></div>
+      <header class="masthead">
+        <a class="atlas-link" href="../../#accueil"><span class="arrow" aria-hidden="true">←</span> Atlas</a>
+        <div class="light">
+          <div class="light-picker" role="group" aria-label="Lumière">
+            <button type="button" data-light="cycle" aria-pressed="true">Cycle</button>
+            <button type="button" data-light="jour" aria-pressed="false">Jour</button>
+            <button type="button" data-light="nuit" aria-pressed="false">Nuit</button>
+          </div>
+          <span id="phase" class="phase">Cycle Atlas · 120 s</span>
+        </div>
+      </header>
+      <div class="foot">
+        <div class="intro" id="contenu">
+          <p id="place" class="place">Rue des Calques · Paris fictif</p>
+          <h1>À travers<br>la donnée<span>.</span></h1>
+          <p class="hint"><span id="step-arrow" aria-hidden="true">↓</span><span id="hint">Défiler pour avancer</span></p>
+        </div>
+        <a class="report" data-read href="../../motion/atlas-interface/accueil.html#contenu">
+          <span class="report-dot" aria-hidden="true"></span><strong id="read-label">Lire la démarche</strong><span class="report-arrow" aria-hidden="true">↗</span>
+        </a>
+        <nav class="stops" aria-label="Étapes de la démarche">
+          <div class="route-line" aria-hidden="true"><i id="progress"></i></div>
+          <a href="#rue" data-stop="rue" aria-current="step">Rue</a>
+          <a href="#entree" data-stop="entree">Entrée</a>
+          <a href="#sources" data-stop="sources">Sources</a>
+          <a href="#preparer" data-stop="preparer">Préparer</a>
+          <a href="#relier" data-stop="relier">Relier</a>
+          <a href="#restituer" data-stop="restituer">Restituer</a>
+        </nav>
+      </div>
+      <span id="mode" class="sr-only" role="status"></span>
+    </div>
+  </main>
+
+  <dialog id="lecture" class="report-dialog" aria-labelledby="detail-title">
+    <div class="report-sheet">
+      <form method="dialog"><button type="submit" class="close" aria-label="Fermer la lecture">×</button></form>
+      <nav id="detail-stages" aria-label="Étapes de lecture"></nav>
+      <h2 id="detail-title" tabindex="-1"></h2>
+      <p id="detail-copy"></p>
+      <div id="detail-data"></div>
+      <div class="detail-next" hidden>
+        <a href="../projets/">Voir les projets <span aria-hidden="true">↗</span></a>
+        <a href="../../motion/atlas-interface/profil.html">Étape suivante · Profil <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

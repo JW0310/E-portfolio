@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "sourceHash": "3a06d35d7f967754f4fcaff9a0b853eb9ecf5b3040bccf8693210f5d1c421f5f",
+  "entry": "index.html",
+  "startFrame": 0,
+  "endFrameExclusive": 624,
+  "frames": 624,
+  "scale": 1,
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 624,
+    "duration": 26,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "color": {
+      "range": "tv",
+      "space": "bt709"
+    },
+    "audio": [],
+    "decoded": true
+  },
+  "segments": [
+    {
+      "startFrame": 0,
+      "endFrameExclusive": 500,
+      "sourceHash": "b50c2e75d05c32e4cff5ca09848034cd599e5eca08a1de7dabc68caf5da84acd"
+    },
+    {
+      "startFrame": 500,
+      "endFrameExclusive": 624,
+      "sourceHash": "3a06d35d7f967754f4fcaff9a0b853eb9ecf5b3040bccf8693210f5d1c421f5f"
+    }
+  ],
+  "checks": {
+    "loaded": true,
+    "offline": true,
+    "sourceUnchanged": true,
+    "decode": true,
+    "unchangedOpening": true
+  }
+}

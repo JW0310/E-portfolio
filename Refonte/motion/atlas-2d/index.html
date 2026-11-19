@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Atlas — Topographie en mouvement</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050b19;--panel:#091325;--ink:#e9f3ff;--muted:#91a9c4;--line:#23374f;--cyan:#72e7fb}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--cyan)}p,h1{margin:0}h1{font-size:clamp(35px,4vw,54px);letter-spacing:-.055em;line-height:1.05;font-weight:500}[hidden]{display:none!important}.wrap{width:min(1344px,calc(100% - 64px));margin-inline:auto}.meta{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}.skip{position:absolute;top:-90px;left:20px;padding:12px;z-index:20;background:var(--ink);color:var(--bg)}.skip:focus{top:10px}.header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}.wordmark{font-size:18px;letter-spacing:.12em;font-weight:550}.header a{text-decoration:none;font-size:12px}.intro{display:flex;align-items:end;justify-content:space-between;gap:40px;padding:38px 0 26px}.intro .meta{margin-bottom:13px}.intro p:last-child{max-width:330px;color:var(--muted);font-size:14px}.experience{position:relative}.experience.is-scroll{height:720vh;height:720svh}.experience.is-scroll .player{position:sticky;top:12px}.player{padding:0 0 15px;background:var(--bg);z-index:2}.player-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:13px}.modes{display:flex;gap:6px}.modes button{padding:8px 12px;border-color:transparent;font-size:12px}.modes button[aria-pressed="true"]{border-color:var(--line);background:#0e2036;color:var(--cyan)}.canvas-frame{margin:0;background:#030a1c;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 20px 65px #0003}.canvas-frame canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100svh - 260px);object-fit:contain}.controls{background:var(--panel);padding:16px 20px;border-top:1px solid var(--line)}.control-row{display:flex;align-items:center;gap:16px}.play{min-width:98px;padding:10px 17px;background:var(--cyan);color:#04111c;border-color:var(--cyan);font-size:12px;font-weight:650}.restart{padding:10px 12px;font-size:12px}.timeline{width:100%;min-width:100px;flex:1;height:26px;margin:0;accent-color:var(--cyan)}.time{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);white-space:nowrap;display:flex;gap:8px}.time output{color:var(--ink);min-width:68px}.status{font-size:11px;color:var(--muted);min-height:17px;margin-top:10px}.chapters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:16px}.chapter{padding:10px 0 3px;border:0;border-top:2px solid var(--line);border-radius:0;text-align:left;line-height:1.4}.chapter small{display:block;font-size:9px;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}.chapter span{font-size:12px}.chapter[aria-current="step"]{border-top-color:var(--cyan);color:var(--cyan)}.below{display:flex;justify-content:space-between;align-items:start;gap:30px;margin:28px 0 34px;padding-top:23px;border-top:1px solid var(--line)}.below p{max-width:620px;color:var(--muted);font-size:12px}.download{display:inline-block;padding:11px 15px;border:1px solid var(--line);border-radius:4px;font-size:12px;text-decoration:none;white-space:nowrap}.error{padding:18px 20px;background:#172136;border-top:1px solid #445676;color:#f1d7bf;font-size:13px}.footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:20px 0 30px;font-size:11px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;margin:-1px;padding:0;border:0}
+    @media(max-width:760px){.wrap{width:calc(100% - 28px)}.header{padding:20px 0}.intro{display:block;padding:28px 0 24px}.intro h1{font-size:38px}.intro p:last-child{margin-top:17px;max-width:100%;font-size:13px}.player-topline{gap:10px}.player-topline>.meta{font-size:9px}.modes button{padding:7px 9px;font-size:11px}.canvas-frame canvas{max-height:none}.controls{padding:13px}.control-row{gap:10px;flex-wrap:wrap}.play{min-width:85px;padding:9px 13px}.restart{padding:9px 10px}.time{margin-left:auto;font-size:11px;gap:5px}.time output{min-width:62px}.timeline{flex-basis:100%;order:4}.status{font-size:10px;margin-top:7px}.chapters{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 13px;margin-top:12px}.chapter{padding:8px 0 3px}.chapter small{font-size:8px;margin-bottom:4px}.chapter span{font-size:11px}.experience.is-scroll .player{top:5px}.below{display:block;margin:22px 0 28px}.download{margin-top:18px}.footer{font-size:10px}.header a{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    @media print{body{background:white;color:#162a3b}.wrap{width:100%}.header a,.modes,.controls,.chapters,.download,.skip{display:none}.experience.is-scroll{height:auto}.experience.is-scroll .player{position:static}.canvas-frame{box-shadow:none}.canvas-frame canvas{max-height:none}.intro{padding:20px 0}.intro h1{font-size:30pt}.meta,.intro p:last-child,.below p,.footer{color:#41576c}.below{margin:20px 0}.header{padding:10px 0}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#experience">Aller au lecteur</a>
+  <div class="wrap">
+    <header class="header"><div class="wordmark">ATLAS</div><a href="README.md">Le brief ↗</a></header>
+    <section class="intro" aria-labelledby="page-title"><div><p class="meta">Étude de mouvement / 2D</p><h1>Topographie<br>en mouvement.</h1></div><p>Un itinéraire cyan traverse huit zones abstraites. Le décor reste libre de tout contenu.</p></section>
+    <main>
+      <section class="experience" id="experience" aria-label="Lecteur du décor Atlas">
+        <div class="player" id="player">
+          <div class="player-topline"><span class="meta">48 s · 1920 × 1080 · 30 i/s</span><div class="modes" role="group" aria-label="Mode de lecture"><button type="button" data-mode="time" aria-pressed="true" disabled>Lecture libre</button><button type="button" data-mode="scroll" aria-pressed="false" disabled>Au défilement</button></div></div>
+          <figure class="canvas-frame">
+            <canvas id="atlas-canvas" width="1920" height="1080" role="img" aria-label="Décor abstrait bleu nuit, courbes topographiques et itinéraire cyan. Aucun texte ou élément de portfolio n’est dessiné dans cette image.">Votre navigateur ne prend pas en charge Canvas. Le film complet est disponible en téléchargement sous le lecteur.</canvas>
+            <div class="error" id="engine-error" role="alert" hidden></div>
+            <div class="controls">
+              <div class="control-row"><button type="button" class="play" id="play" disabled>Lire</button><button type="button" class="restart" id="restart" disabled>Revenir à 0</button><label class="sr-only" for="timeline">Position du décor, de 0 à 48 secondes</label><input class="timeline" type="range" id="timeline" min="0" max="48" step="0.001" value="0" aria-valuetext="00:00.000 sur 00:48.000 — Accueil" disabled><span class="time"><output id="elapsed" for="timeline">00:00.000</output><span>/ 00:48</span></span></div>
+              <p class="status" id="status" role="status">À l’arrêt. Choisissez un instant ou lancez la lecture.</p>
+            </div>
+          </figure>
+          <nav class="chapters" aria-label="Huit repères de sections, hors du décor"><button class="chapter" type="button" data-section="0" aria-current="step" disabled><small>01 / 00:00</small><span>Accueil</span></button><button class="chapter" type="button" data-section="1" disabled><small>02 / 00:06</small><span>Profil</span></button><button class="chapter" type="button" data-section="2" disabled><small>03 / 00:12</small><span>Passions</span></button><button class="chapter" type="button" data-section="3" disabled><small>04 / 00:18</small><span>Valeur</span></button><button class="chapter" type="button" data-section="4" disabled><small>05 / 00:24</small><span>Compétences</span></button><button class="chapter" type="button" data-section="5" disabled><small>06 / 00:30</small><span>Parcours</span></button><button class="chapter" type="button" data-section="6" disabled><small>07 / 00:36</small><span>Projets</span></button><button class="chapter" type="button" data-section="7" disabled><small>08 / 00:42</small><span>Contact</span></button></nav>
+        </div>
+      </section>
+      <div class="below"><p>Les noms de sections sont des repères de lecture, placés hors du décor. Le curseur permet de choisir un instant précis ; le mode au défilement parcourt les mêmes 48 secondes à votre rythme.</p><a class="download" href="outputs/atlas-2d.mp4" download="atlas-2d.mp4">Télécharger le film complet · MP4 ↗</a></div>
+    </main>
+    <footer class="footer"><span>Atlas / Décor abstrait sans incrustation</span><span>Lecture locale · Aucun son</span></footer>
+  </div>
+  <noscript><p class="wrap">JavaScript est nécessaire à ce lecteur. Le lien de téléchargement du film complet reste disponible.</p></noscript>
+  <script src="scene/atlas.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const DURATION = 48;
+      const FPS = 30;
+      const sectionNames = ['Accueil', 'Profil', 'Passions', 'Valeur', 'Compétences', 'Parcours', 'Projets', 'Contact'];
+      const canvas = document.getElementById('atlas-canvas');
+      const playButton = document.getElementById('play');
+      const restartButton = document.getElementById('restart');
+      const slider = document.getElementById('timeline');
+      const elapsed = document.getElementById('elapsed');
+      const status = document.getElementById('status');
+      const experience = document.getElementById('experience');
+      const player = document.getElementById('player');
+      const modes = [...document.querySelectorAll('[data-mode]')];
+      const chapters = [...document.querySelectorAll('[data-section]')];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const state = {mode:'time', playing:false, position:0, anchorPosition:0, anchorTimestamp:0, raf:0, scrollDirty:false, scrollGuard:false, section:-1, ignoredScrollY:null};
+      const clamp = value => Math.max(0, Math.min(DURATION, value));
+      let motion;
+
+      function formatTime(value) {
+        const ms = Math.round(clamp(value) * 1000);
+        const seconds = Math.floor(ms / 1000);
+        return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}.${String(ms % 1000).padStart(3, '0')}`;
+      }
+
+      function setStatus(message) {
+        if (status.textContent !== message) status.textContent = message;
+      }
+
+      function updateControls() {
+        playButton.textContent = state.playing ? 'Pause' : 'Lire';
+        playButton.setAttribute('aria-label', state.playing ? 'Mettre le mouvement en pause' : 'Lire les 48 secondes du décor');
+        modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode)));
+      }
+
+      function drawAt(value) {
+        state.position = clamp(value);
+        motion.draw(state.position);
+        slider.value = String(state.position);
+        elapsed.value = formatTime(state.position);
+        elapsed.textContent = formatTime(state.position);
+        const section = Math.min(7, Math.floor(state.position / 6));
+        slider.setAttribute('aria-valuetext', `${formatTime(state.position)} sur 00:48.000 — ${sectionNames[section]}`);
+        if (section !== state.section) {
+          state.section = section;
+          chapters.forEach((button, i) => {
+            if (i === section) button.setAttribute('aria-current', 'step');
+            else button.removeAttribute('aria-current');
+          });
+        }
+      }
+
+      function scheduleFrame() {
+        if (!state.raf) state.raf = requestAnimationFrame(tick);
+      }
+
+      function cancelPendingScroll() {
+        state.scrollDirty = false;
+        if (state.raf && !state.playing) {
+          cancelAnimationFrame(state.raf);
+          state.raf = 0;
+        }
+      }
+
+      function guardControlPosition() {
+        if (state.mode !== 'scroll') return;
+        // Focusing a control may scroll the page without a navigation gesture.
+        // Keep explicit seeks authoritative until the visitor scrolls again.
+        state.scrollGuard = true;
+        cancelPendingScroll();
+      }
+
+      function releaseScrollGuard() {
+        state.scrollGuard = false;
+        state.ignoredScrollY = null;
+      }
+
+      function scrollGeometry() {
+        const inset = window.innerWidth <= 760 ? 5 : 12;
+        return {
+          top:experience.getBoundingClientRect().top + window.scrollY - inset,
+          travel:Math.max(1, experience.offsetHeight - player.offsetHeight)
+        };
+      }
+
+      function timeFromScroll() {
+        const {top, travel} = scrollGeometry();
+        return clamp((window.scrollY - top) / travel * DURATION);
+      }
+
+      function alignScroll(value) {
+        if (state.mode !== 'scroll') return;
+        const {top, travel} = scrollGeometry();
+        window.scrollTo({top:Math.max(0, top + (value / DURATION) * travel), behavior:'instant'});
+        state.ignoredScrollY = window.scrollY;
+      }
+
+      function tick(timestamp) {
+        state.raf = 0;
+        if (state.mode === 'scroll' && state.scrollDirty && !state.scrollGuard) {
+          state.scrollDirty = false;
+          drawAt(timeFromScroll());
+        } else if (state.playing) {
+          // Absolute clock: dropped frames never accumulate timing drift.
+          const position = state.anchorPosition + (timestamp - state.anchorTimestamp) / 1000;
+          drawAt(position);
+          if (position >= DURATION) {
+            state.playing = false;
+            updateControls();
+            setStatus('Fin du film. Vous pouvez revenir au début ou choisir un repère.');
+          }
+        }
+        if (state.playing) scheduleFrame();
+      }
+
+      function pause(message) {
+        if (state.playing) {
+          drawAt(state.anchorPosition + (performance.now() - state.anchorTimestamp) / 1000);
+        }
+        state.playing = false;
+        updateControls();
+        if (message) setStatus(message);
+      }
+
+      function setMode(mode) {
+        if (state.mode === mode) return;
+        const previousMode = state.mode;
+        pause();
+        cancelPendingScroll();
+        state.mode = mode;
+        state.scrollGuard = mode === 'scroll';
+        experience.classList.toggle('is-scroll', mode === 'scroll');
+        if (mode === 'scroll') {
+          alignScroll(state.position);
+          setStatus('Faites défiler pour parcourir le décor. Le curseur et les huit repères restent utilisables.');
+        } else {
+          state.ignoredScrollY = null;
+          if (previousMode === 'scroll') experience.scrollIntoView({block:'start', behavior:'instant'});
+          setStatus('Lecture libre, à l’arrêt. Choisissez un instant ou lancez le mouvement.');
+        }
+        updateControls();
+      }
+
+      function play() {
+        if (state.playing) {
+          pause('En pause. Le curseur permet de choisir un instant précis.');
+          return;
+        }
+        if (state.mode !== 'time') setMode('time');
+        if (state.position >= DURATION) drawAt(0);
+        state.anchorPosition = state.position;
+        state.anchorTimestamp = performance.now();
+        state.playing = true;
+        updateControls();
+        setStatus('Lecture en cours. Le bouton Pause conserve la position exacte.');
+        scheduleFrame();
+      }
+
+      function seek(value) {
+        pause();
+        cancelPendingScroll();
+        state.scrollGuard = state.mode === 'scroll';
+        drawAt(value);
+        if (state.mode === 'scroll') alignScroll(state.position);
+        setStatus(state.mode === 'scroll' ? 'Position choisie. Le défilement peut reprendre à partir de cet instant.' : 'À l’arrêt sur la position choisie.');
+      }
+
+      try {
+        if (typeof window.AtlasMotion !== 'function') throw new Error('Le fichier local scene/atlas.js n’est pas disponible.');
+        motion = new window.AtlasMotion(canvas);
+        if (typeof motion.draw !== 'function') throw new Error('Le moteur local ne fournit pas la commande de dessin attendue.');
+        drawAt(0);
+      } catch (error) {
+        const box = document.getElementById('engine-error');
+        box.textContent = `Le décor ne peut pas être affiché. ${error.message} Le film reste accessible par son lien de téléchargement s’il est présent dans le dossier outputs.`;
+        box.hidden = false;
+        setStatus('Lecteur indisponible. Aucun mouvement de remplacement n’est simulé.');
+        return;
+      }
+
+      [playButton, restartButton, slider, ...modes, ...chapters].forEach(control => {control.disabled = false;});
+      [playButton, restartButton, slider, ...modes, ...chapters].forEach(control => {
+        control.addEventListener('focus', guardControlPosition);
+      });
+      playButton.addEventListener('click', play);
+      restartButton.addEventListener('click', () => seek(0));
+      modes.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+      chapters.forEach(button => button.addEventListener('click', () => seek(Number(button.dataset.section) * 6)));
+      slider.addEventListener('input', () => seek(Number(slider.value)));
+      slider.addEventListener('keydown', event => {
+        const direction = event.key === 'ArrowRight' || event.key === 'ArrowUp' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 : 0;
+        if (!direction) return;
+        event.preventDefault();
+        seek(state.position + direction * (event.shiftKey ? 1 : 1 / FPS));
+      });
+      window.addEventListener('scroll', () => {
+        if (state.mode !== 'scroll') return;
+        if (state.ignoredScrollY !== null && Math.abs(window.scrollY - state.ignoredScrollY) < 0.5) {
+          state.ignoredScrollY = null;
+          return;
+        }
+        state.ignoredScrollY = null;
+        if (state.scrollGuard) {
+          cancelPendingScroll();
+          alignScroll(state.position);
+          return;
+        }
+        state.scrollDirty = true;
+        scheduleFrame();
+      }, {passive:true});
+      window.addEventListener('wheel', releaseScrollGuard, {passive:true, capture:true});
+      window.addEventListener('touchmove', releaseScrollGuard, {passive:true, capture:true});
+      window.addEventListener('pointerdown', event => {
+        const onControl = event.target instanceof Element && event.target.closest('button, input, a');
+        const nearScrollbar = event.clientX >= document.documentElement.clientWidth - 20;
+        if (!onControl || nearScrollbar) releaseScrollGuard();
+      }, {passive:true, capture:true});
+      window.addEventListener('keydown', event => {
+        if (event.target === slider) return;
+        const scrollKeys = ['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '];
+        if (scrollKeys.includes(event.key)) releaseScrollGuard();
+      }, {capture:true});
+      window.addEventListener('resize', () => {
+        if (state.mode === 'scroll') alignScroll(state.position);
+      }, {passive:true});
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause('Lecture suspendue pendant que la page est en arrière-plan.');
+      });
+      reducedMotion.addEventListener('change', event => {
+        if (!event.matches) return;
+        if (state.mode !== 'time') setMode('time');
+        pause('Mouvement réduit : lecture arrêtée. Vous pouvez consulter les repères ou lancer volontairement le mouvement.');
+      });
+      if (reducedMotion.matches) setStatus('Mouvement réduit : le décor reste arrêté. Les repères et le curseur restent accessibles.');
+      updateControls();
+    })();
+  </script>
+</body>
+</html>

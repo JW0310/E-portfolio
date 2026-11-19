@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "sourceHash": "66d118036180d279ec3edaed92e1a02649a8d525197e6357e19cf49b3c49f5cb",
+  "entry": "index.html",
+  "startFrame": 0,
+  "endFrameExclusive": 1104,
+  "frames": 1104,
+  "elapsedSeconds": 259.224,
+  "workerCount": 1,
+  "scale": 1,
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 1104,
+    "duration": 46,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "color": {
+      "range": "tv",
+      "space": "bt709"
+    },
+    "audio": [],
+    "decoded": true
+  },
+  "checks": {
+    "loaded": true,
+    "offline": true,
+    "sourceUnchanged": true,
+    "decode": true
+  },
+  "notVerified": [
+    "Art direction",
+    "Text readability",
+    "Colorimetry in target player",
+    "Audio (silent renderer)"
+  ]
+}
