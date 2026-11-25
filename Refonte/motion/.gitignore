@@ -1,4 +1,0 @@
-# Reproducible render caches and local QA intermediates (kept on disk).
-**/work/
-**/*.blend1
-**/__pycache__/

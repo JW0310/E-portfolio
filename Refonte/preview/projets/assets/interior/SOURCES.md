@@ -1,9 +1,0 @@
-# Textures de l’Atelier des données
-
-| Fichiers | Provenance | Traitement et échelle |
-| --- | --- | --- |
-| `walnut-color.webp`, `walnut-normal.webp` | [Walnut Veneer 02](https://polyhaven.com/a/walnut_veneer_02), Jenelle van Heerden, Poly Haven, [CC0 1.0](https://polyhaven.com/license). [Diffuse 2K](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer_02/walnut_veneer_02_diff_2k.jpg), [normales OpenGL 2K](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/walnut_veneer_02/walnut_veneer_02_nor_gl_2k.jpg). | Noyer légèrement assombri et réchauffé. Fil horizontal, le long de U. Un motif couvre 1 × 1 m. |
-| `oak-color.webp`, `oak-normal.webp` | [Oak Veneer 03](https://polyhaven.com/a/oak_veneer_03), Jenelle van Heerden, Poly Haven, [CC0 1.0](https://polyhaven.com/license). [Diffuse 2K](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_03/oak_veneer_03_diff_2k.jpg), [normales OpenGL 2K](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_03/oak_veneer_03_nor_gl_2k.jpg). | Chêne clair légèrement réchauffé. Fil horizontal, le long de U. Un motif couvre 1 × 1 m. Les joints de lames se construisent dans la scène. |
-| `cement-color.webp`, `cement-normal.webp` | Carte couleur générée avec OpenAI ImageGen pour cet aperçu, d’après les carreaux de la maquette choisie. Carte de normales calculée pour les joints et les petits pores. | Champ ivoire avec motif floral bordeaux sourd. Un motif couvre 80 × 80 cm et contient 4 × 4 carreaux de 20 cm. Les pétales sont des pigments au niveau de la surface. |
-
-Les six cartes locales font 1 024 × 1 024 px et pèsent environ 598 ko au total. Les cartes couleur utilisent sRGB. Les cartes de normales sont au format OpenGL et se lisent sans conversion colorimétrique. Les raccords ont été vérifiés sur une répétition 2 × 2.
