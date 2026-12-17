@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet, Justin Walme</title>
+<meta name="description" content="Fiche complète d'un projet de données de Justin Walme : contexte, démarche, résultats et limites.">
+<link rel="preload" href="polices/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232340FF'/%3E%3Ctext x='32' y='42' font-family='Arial Narrow,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23fff'%3EJW%3C/text%3E%3C/svg%3E">
+<!--
+  PAGE PROJET DU « DROP » : une seule page, remplie depuis contenu.js selon ?id= (clubs, superstore, villes, steam, dashboards, deep).
+  Même socle que 2-drop.html (drop-commun.css et drop-commun.js) : polices, stickers, étiquette, relief des paires.
+-->
+<link rel="stylesheet" href="drop-commun.css">
+<style>
+body{background:var(--bg,#fff);color:var(--fg,#000)}
+.top{mix-blend-mode:difference}
+@media (max-width:820px){.top{mix-blend-mode:normal;background:#000;padding-block:.35rem}.top nav a{padding:.6rem 0}}
+@media (max-width:640px){.top{gap:.8rem}.top nav{gap:.7rem}.top a{font-size:.9rem}}
+@media (max-width:360px){.top nav a[href$="#saison"]{display:none}}
+
+/* ---------- Ouverture : la paire et sa fiche ---------- */
+.ouv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:100svh;padding:6rem var(--pad) 4rem}
+.scene{position:relative;max-width:36rem;width:100%;justify-self:center}
+.scene .modele{position:absolute;z-index:1;top:-.4rem;left:-.4rem;font-size:clamp(3rem,6.5vw,6.5rem);pointer-events:none}
+.scene .relief{z-index:2}
+.scene .prix{position:absolute;z-index:4;right:-1rem;bottom:6%;--r:9deg;width:9.5rem;font-size:1.6rem}
+.scene .prix small{font-size:.72rem}
+.fil{font-family:var(--f-etiq);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+.fil a{text-underline-offset:4px}
+h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(2.4rem,4.6vw,4.6rem);line-height:.9;margin:.9rem 0 1rem}
+.chapo{font-size:clamp(1.05rem,1.4vw,1.25rem);max-width:38rem;line-height:1.45}
+.ouv .etiquette{max-width:36rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn-ligne{background:transparent;color:var(--fg)}
+
+/* ---------- Corps : fond « boîte » blanc ---------- */
+.corps{background:#fff;color:#000;padding:clamp(4rem,8vw,7rem) var(--pad);display:grid;gap:clamp(3.5rem,7vw,6rem)}
+.bloc{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(1rem,4vw,4rem);align-items:start}
+.bloc h2{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(2rem,3.4vw,3.2rem);line-height:.9}
+.bloc h2 small{display:block;font-family:var(--f-etiq);font-weight:700;font-size:.95rem;text-transform:none;margin-bottom:.5rem;color:var(--gris-txt)}
+.bloc p,.bloc li{max-width:44rem;font-size:1.05rem}
+.etapes{list-style:none;counter-reset:e;display:grid;gap:.2rem}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:3rem 1fr;gap:.8rem;padding:.9rem 0;border-top:2px solid #000}
+.etapes li::before{content:counter(e,decimal-leading-zero);font-family:var(--f-display);font-weight:1000;font-size:1.6rem;line-height:1}
+.liste{list-style:none;display:grid;gap:.6rem}
+.liste li{padding-left:1.4rem;position:relative}
+.liste li::before{content:"";position:absolute;left:0;top:.55em;width:.6rem;height:.6rem;background:var(--accent)}
+.chiffres{display:flex;flex-wrap:wrap;gap:1.6rem 2rem;align-items:center}
+.chiffres .sticker{width:10rem;font-size:1.7rem}
+.chiffres .sticker:nth-child(2n){--r:6deg;background:#000;color:#fff;box-shadow:0 0 0 3px var(--accent)}
+.chiffres .sticker:nth-child(3n){--r:-3deg;background:#fff;color:#000}
+.chiffres .sticker small{font-size:.74rem}
+.barres{max-width:40rem;--fg:#000}
+.defauts{border:2px solid #000;box-shadow:6px 6px 0 #000;max-width:44rem}
+.defauts .tete{display:flex;justify-content:space-between;padding:.45rem .7rem;background:var(--accent);color:#fff;font-family:var(--f-etiq);font-weight:700}
+.defauts ul{list-style:none}
+.defauts li{padding:.7rem;border-top:1px solid #000}
+.defauts li:first-child{border-top:0}
+.galerie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.galerie a{display:block;border:3px solid #000;box-shadow:8px 8px 0 #000;transition:transform .15s,box-shadow .15s;background:#eee}
+.galerie a:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 #000}
+.galerie img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.galerie figcaption{font-family:var(--f-etiq);font-size:.9rem;margin-top:.7rem}
+
+/* ---------- Suite de la collection ---------- */
+.suite{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid #000;background:#fff;color:#000}
+.suite a{display:block;padding:2.2rem var(--pad);text-decoration:none;font-family:var(--f-etiq)}
+.suite a + a{border-left:3px solid #000;text-align:right}
+.suite a b{display:block;font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.6rem);line-height:.95;margin-top:.4rem}
+.suite a:hover b{text-decoration:underline;text-underline-offset:6px}
+.retour{display:block;text-align:center;padding:1.2rem;background:#000;color:#fff;font-family:var(--f-etiq);font-weight:700;text-decoration:none}
+.retour:hover{text-decoration:underline}
+.introuvable{min-height:100svh;display:grid;place-content:center;gap:1rem;padding:var(--pad);text-align:center}
+
+@media (max-width:900px){
+  .ouv{grid-template-columns:1fr;padding-top:5rem;min-height:0}
+  .scene{max-width:26rem}
+  .scene .prix{right:-.4rem;top:auto;bottom:-1.2rem;width:7.5rem;font-size:1.25rem}
+  .bloc{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr}
+  .etiquette dl{grid-template-columns:6.4rem 1fr}
+  .barre{grid-template-columns:6.5rem 1fr 3rem}
+}
+@media (max-width:560px){
+  .suite{grid-template-columns:1fr}
+  .suite a + a{border-left:0;border-top:3px solid #000}
+  .chiffres .sticker{width:8.4rem;font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .stamp,.js .etiquette .imp{opacity:1}
+  .js .barre .jauge i{transform:scaleX(var(--v))}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<header class="top">
+  <a class="logo" href="2-drop.html#accueil" aria-label="Justin Walme, retour à l'accueil">JW</a>
+  <nav aria-label="Sections">
+    <a href="2-drop.html#saison">Saison</a>
+    <a href="2-drop.html#collection">Collection</a>
+    <a href="2-drop.html#a-cote">À côté</a>
+    <a href="2-drop.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="page"></main>
+
+<script src="contenu.js"></script>
+<script src="drop-commun.js"></script>
+<script>
+(function(){
+  var C = window.CONTENU, esc = DROP.esc;
+  var page = document.getElementById("page");
+  var id = new URLSearchParams(location.search).get("id");
+  var projets = C.projets, i = projets.findIndex(function(p){ return p.id === id; });
+
+  if (i < 0){
+    document.title = "Projet introuvable, Justin Walme";
+    page.innerHTML = '<section class="introuvable"><h1>Projet introuvable</h1><p>Cette adresse ne correspond à aucun projet de la collection.</p><p><a class="btn" style="--bg:#fff;--fg:#000" href="2-drop.html#collection">Voir la collection</a></p></section>';
+    return;
+  }
+
+  var p = projets[i], d = (C.details && C.details[p.id]) || {}, cw = DROP.COLORIS[p.id] || { bg:"#fff", fg:"#000" };
+  var n = projets.length, num = function(k){ return String(k+1).padStart(2,"0"); };
+  document.title = p.titre + ", Justin Walme";
+  document.body.style.setProperty("--bg", cw.bg);
+  document.body.style.setProperty("--fg", cw.fg);
+
+  /* Fiche technique */
+  var lignes = [
+    ["Sortie", p.date], ["Cadre", p.cadre], ["Outils", p.outils.join(", ")],
+    ["Matière", DROP.MATIERE[p.id] || ""], ["Paire", cw.modele + ", " + cw.nom.toLowerCase()]
+  ];
+  var dl = lignes.map(function(l, k){
+    return '<dt class="imp" style="--i:' + (k*2) + '">' + l[0] + '</dt><dd class="imp" style="--i:' + (k*2+1) + '">' + esc(l[1]) + '</dd>';
+  }).join("");
+
+  var lienApp = p.lien ? '<a class="btn" href="' + esc(p.lien) + '" target="_blank" rel="noopener">Ouvrir l\'application<span class="sr"> (nouvel onglet)</span></a>' : "";
+
+  var html =
+    '<section class="ouv panneau actif" aria-labelledby="titre">' +
+      '<div class="scene">' +
+        '<span class="modele display" aria-hidden="true">' + esc(cw.modele) + '</span>' +
+        DROP.relief(p.id, cw.modele + ", paire associée au projet " + p.titre, "") +
+        '<span class="sticker prix stamp">' + esc(p.chiffre.affiche) + '<small>' + esc(p.chiffre.legende) + '</small></span>' +
+      '</div>' +
+      '<div>' +
+        '<p class="fil"><a href="2-drop.html#collection">Collection</a><span aria-hidden="true">/</span><span>Paire ' + num(i) + ' sur ' + String(n).padStart(2,"0") + '</span></p>' +
+        '<h1 id="titre">' + esc(p.titre) + '</h1>' +
+        '<p class="chapo">' + esc(p.probleme) + '</p>' +
+        '<div class="etiquette"><div class="tete"><span>Fiche technique</span><span>' + num(i) + ' / ' + String(n).padStart(2,"0") + '</span></div><dl>' + dl + '</dl></div>' +
+        (lienApp ? '<div class="actions">' + lienApp + '</div>' : '') +
+      '</div>' +
+    '</section>';
+
+  var corps = "";
+  if (d.contexte) corps += bloc("Contexte", "Le point de départ", '<p>' + esc(d.contexte) + '</p>');
+  if (d.etapes && d.etapes.length) corps += bloc("Ce que j'ai fait", "La démarche, dans l'ordre", '<ol class="etapes">' + d.etapes.map(li).join("") + '</ol>');
+  if (d.chiffres && d.chiffres.length){
+    var st = '<div class="chiffres">' + d.chiffres.map(function(c, k){
+      return '<span class="sticker stamp" style="--r:' + (k%2 ? 7 : -6) + 'deg">' + esc(c.affiche) + '<small>' + esc(c.legende) + '</small></span>';
+    }).join("") + '</div>';
+    corps += bloc("Chiffres clés", "Ce qu'il faut retenir", st);
+  }
+  var res = "";
+  if (d.resultats && d.resultats.length) res += '<ul class="liste">' + d.resultats.map(li).join("") + '</ul>';
+  if (p.serie && p.serie.length){
+    var max = Math.max.apply(null, p.serie.map(function(s){ return s.v; }));
+    var unite = p.id === "superstore" ? " k$" : " %";
+    res += '<div class="barres panneau"><p>Comparatif</p>' + p.serie.map(function(s){
+      return '<div class="barre"><span>' + esc(s.label) + '</span><span class="jauge"><i style="--v:' + (s.v/max).toFixed(3) + '"></i></span><span>' + String(s.v).replace(".",",") + unite + '</span></div>';
+    }).join("") + '</div>';
+  }
+  if (res) corps += bloc("Ce que ça donne", "Les résultats", res);
+  if (d.limites && d.limites.length) corps += bloc("Défauts connus", "Ce que le projet ne dit pas",
+    '<div class="defauts"><div class="tete"><span>Défauts connus</span><span>' + d.limites.length + '</span></div><ul>' + d.limites.map(li).join("") + '</ul></div>');
+  if (d.visuels && d.visuels.length) corps += bloc("Visuels", "Captures du rendu", '<div class="galerie">' + d.visuels.map(function(v){
+    return '<figure><a href="' + esc(v.src) + '" target="_blank" rel="noopener"><img src="' + esc(v.src) + '" alt="' + esc(v.alt) + '" loading="lazy"><span class="sr"> (ouvrir en grand, nouvel onglet)</span></a><figcaption>' + esc(v.alt) + '</figcaption></figure>';
+  }).join("") + '</div>');
+
+  var prec = projets[(i-1+n)%n], suiv = projets[(i+1)%n];
+  var navSuite =
+    '<nav class="suite" aria-label="Autres projets">' +
+      '<a href="projet.html?id=' + prec.id + '">Paire précédente<b>' + esc(DROP.COLORIS[prec.id].modele) + '</b><span>' + esc(prec.titre) + '</span></a>' +
+      '<a href="projet.html?id=' + suiv.id + '">Paire suivante<b>' + esc(DROP.COLORIS[suiv.id].modele) + '</b><span>' + esc(suiv.titre) + '</span></a>' +
+    '</nav>' +
+    '<a class="retour" href="2-drop.html#collection">Retour à la collection</a>';
+
+  page.innerHTML = html + '<div class="corps">' + corps + '</div>' + navSuite;
+
+  function li(t){ return '<li>' + esc(t) + '</li>'; }
+  function bloc(titre, sur, contenu){
+    return '<section class="bloc"><h2><small>' + sur + '</small>' + titre + '</h2><div>' + contenu + '</div></section>';
+  }
+
+  /* Typographie française : espaces insécables */
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode:function(t){
+    return t.parentElement.closest("script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+  var t; while ((t = w.nextNode())){
+    var v = t.nodeValue, u = v.replace(/ ([?!;:%»])/g, " $1").replace(/« /g, "« ").replace(/(\d) (?=\d{3}\b)/g, "$1 ").replace(/(\d) (k?\$|M\$)/g, "$1 $2");
+    if (u !== v) t.nodeValue = u;
+  }
+
+  /* Tampons et barres à l'apparition */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("is-in"); e.target.classList.add("actif"); io.unobserve(e.target); } });
+  }, { threshold: .3 });
+  document.querySelectorAll(".stamp, .barres").forEach(function(e){ io.observe(e); });
+  DROP.animer(page);
+})();
+</script>
+</body>
+</html>
