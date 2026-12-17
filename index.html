@@ -1,1037 +1,669 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Justin Walme | Data Science Portfolio</title>
-  <meta name="description" content="Portfolio de Justin Walme, étudiant en Master MSID à l'EMLV et alternant chez ITME. Projets en data, Business Intelligence et systèmes d'information.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Walme, le drop</title>
+<meta name="description" content="Justin Walme, data et BI : parcours, six projets de données présentés comme une collection, et ce qui occupe le reste du temps.">
+<link rel="preload" href="assets/polices/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%232340FF'/%3E%3Ctext x='32' y='42' font-family='Arial Narrow,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23fff'%3EJW%3C/text%3E%3C/svg%3E">
+<!--
+  MAQUETTE 2 : « LE DROP »
+  Polices libres (licence OFL), hébergées dans assets/polices/ avec leurs licences.
+  Choisies pour coller au rendu d'origine sur Mac (Avenir Next Condensed, Helvetica Neue, DIN Alternate) :
+    - Nunito Sans (variable, chasse 75 %, graisses 900 à 1000) : titres, stickers, marquee
+    - Hanken Grotesk (variable) : texte courant, champs du formulaire
+    - D-DIN Bold : étiquettes, fiches techniques, menu
+  Aucune ressource réseau : pas de CDN, pas de Google Fonts.
+
+  Plan de tokens
+    Couleurs de base : blanc boîte #FFFFFF, encre #000000, gris béton #D5D8DB, bleu royal #2340FF en accent (stickers, focus),
+    plus un « coloris » par projet (bleu université, rouge varsity, vert pin, lilas, gris loup, jaune maïs).
+    Signature de motion : « le tampon et la coupe ». Les stickers se tamponnent (scale + rotation, arrêt sec),
+    les sections s'ouvrent par une bande qui se retire d'un coup (scaleX), la collection défile à l'horizontale
+    pendant que le fond change de coloris, et la fiche technique « s'imprime » ligne à ligne comme une étiquette.
+-->
+<link rel="stylesheet" href="assets/drop.css">
+<style>
+
+/* ---------- Emplacements visuels ---------- */
+.nb{position:relative;overflow:hidden;isolation:isolate;
+  background:
+   radial-gradient(120% 70% at 50% 18%, color-mix(in srgb,var(--cw,#D5D8DB) 55%,#fff) 0%, var(--cw,#D5D8DB) 62%, color-mix(in srgb,var(--cw,#D5D8DB) 78%,#000) 100%);
+}
+.nb::before{ /* sol du studio (cyclo) */
+  content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:34%;
+  background:linear-gradient(to bottom, color-mix(in srgb,var(--cw,#D5D8DB) 85%,#000), color-mix(in srgb,var(--cw,#D5D8DB) 70%,#000));
+  border-radius:50% 50% 0 0/18% 18% 0 0;opacity:.55;z-index:-1}
+.nb .objet{position:absolute;left:50%;bottom:24%;width:46%;aspect-ratio:1.4;translate:-50% 0;transition:transform .5s var(--sec)}
+.nb .objet::before{content:"";position:absolute;inset:0;border:2px solid currentColor;opacity:.5;background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,currentColor 12%,transparent) 9px 10px)}
+.nb .objet::after{content:"";position:absolute;left:4%;right:4%;bottom:-12%;height:10%;border-radius:50%;background:#000;opacity:.28;filter:blur(8px);transition:transform .5s var(--sec),opacity .5s}
+.nb:hover .objet{transform:translateY(-10px)}
+.nb:hover .objet::after{transform:translateY(10px) scale(.8);opacity:.16}
+.nb .repere{position:absolute;width:18px;height:18px;border:0 solid currentColor;opacity:.7}
+.nb .r1{top:10px;left:10px;border-top-width:2px;border-left-width:2px}
+.nb .r2{top:10px;right:10px;border-top-width:2px;border-right-width:2px}
+.nb .r3{bottom:10px;left:10px;border-bottom-width:2px;border-left-width:2px}
+.nb .r4{bottom:10px;right:10px;border-bottom-width:2px;border-right-width:2px}
+.visuel .paire{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--sec)}
+.visuel:hover .paire{transform:scale(1.03)}
+.visuel.photo-reelle{overflow:hidden}
+
+/* ---------- Coupe franche (révélation par bande) ---------- */
+.cut{position:relative}
+.js .cut::after{content:"";position:absolute;inset:-2px;background:var(--cut,#000);transform-origin:right;transform:scaleX(1);transition:transform .7s var(--sec) var(--d,0s);z-index:2;pointer-events:none}
+.js .cut.is-in::after{transform:scaleX(0)}
+
+/* ---------- Accueil ---------- */
+.hero{position:relative;min-height:100svh;padding:5.5rem var(--pad) 2.5rem;display:grid;grid-template-rows:1fr auto;overflow:hidden;background:var(--blanc)}
+.hero-nom{position:relative;align-self:center;font-size:clamp(5.5rem,min(24vw,30vh),24rem);margin-left:-.04em}
+.hero-nom .ligne{display:block;overflow:hidden;padding-top:.06em}
+.hero-nom .ligne span{display:inline-block;will-change:transform}
+.hero-nom .l1{position:relative;z-index:1}
+.hero-nom .l2{position:relative;z-index:3;text-align:right;color:transparent;-webkit-text-stroke:3px #000}
+.js .hero-nom .lettre{transform:translateY(105%)}
+.hero.go .hero-nom .lettre{transform:none;transition:transform .8s var(--sec) var(--d)}
+.hero-portrait{position:absolute;z-index:2;right:18%;top:50%;width:clamp(11rem,22vw,22rem);aspect-ratio:4/5;translate:0 -52%;--cw:#BFC7CF}
+.hero-portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.hero-portrait .tag{position:absolute;left:-1.25rem;bottom:1.5rem;background:#000;color:#fff;font-family:var(--f-etiq);font-size:.85rem;padding:.3rem .55rem;rotate:-3deg;z-index:4}
+.hero .sticker{position:absolute;z-index:4;right:calc(18% - 4rem);top:18%;--r:12deg}
+.hero-pied{display:grid;grid-template-columns:minmax(0,34rem) 1fr;gap:2rem;align-items:end;position:relative;z-index:4}
+.hero-pied p.acc{font-family:var(--f-display);font-weight:900;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.02}
+.hero-pied p.pres{margin-top:.8rem;color:var(--gris-txt);max-width:34rem}
+.sortie{justify-self:end;font-family:var(--f-etiq);border:2px solid #000;padding:.6rem .8rem;font-size:.95rem;line-height:1.35;background:#fff}
+.sortie dt{font-weight:700}
+.sortie dd{margin-bottom:.35rem}
+.defile-hint{font-family:var(--f-etiq);font-size:.9rem;margin-top:1rem;display:inline-block}
+@media (max-width:820px){
+  .hero{padding-top:4.5rem}
+  .hero-nom{font-size:clamp(4.5rem,27vw,10rem)}
+  .hero-portrait{position:relative;right:auto;top:auto;translate:none;width:62%;margin:-.4em auto 0;z-index:2}
+  .hero-nom .l2{margin-top:-.15em}
+  .hero .sticker{right:.8rem;top:calc(4.5rem + min(47vw,17.5rem));bottom:auto;width:6.5rem;font-size:.95rem}
+  .hero-pied{grid-template-columns:1fr}
+  .sortie{justify-self:start}
+}
+
+/* ---------- Marquee ---------- */
+.marquee{background:#000;color:#fff;overflow:hidden;border-block:3px solid #000;transform:rotate(-1.5deg) scale(1.03);margin-block:-.6rem;position:relative;z-index:5}
+.marquee .rail{display:flex;width:max-content;will-change:transform}
+.marquee span{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(1.8rem,4vw,3.2rem);padding:.35rem 0;white-space:nowrap}
+.marquee i{font-style:normal;color:var(--accent);padding:0 .6em}
+.marquee.inverse{background:var(--accent);color:var(--sur-accent);transform:rotate(1.2deg) scale(1.03)}
+.marquee.inverse i{color:#000}
+
+/* ---------- Titres de section ---------- */
+.sec-titre{font-size:clamp(3.5rem,12vw,11rem);padding:0 var(--pad)}
+.sec-intro{padding:1rem var(--pad) 0;max-width:46rem;color:var(--gris-txt)}
+
+/* ---------- Saison (parcours) ---------- */
+.saison{background:var(--beton);padding:7rem 0 5rem;clip-path:polygon(0 3vw,100% 0,100% 100%,0 100%)}
+.drops{list-style:none;margin-top:3rem;border-top:3px solid #000}
+.drop{display:grid;grid-template-columns:9rem 1fr minmax(0,24rem);gap:1.5rem;align-items:baseline;padding:1.6rem var(--pad);border-bottom:3px solid #000;--cut:#000}
+.drop .num{font-family:var(--f-etiq);font-size:1rem}
+.drop .num b{display:block;font-family:var(--f-display);font-size:3.2rem;line-height:.9}
+.drop h3{font-family:var(--f-display);font-weight:1000;font-size:clamp(2.2rem,5.5vw,5rem);line-height:.88;text-transform:uppercase}
+.drop .ou{font-family:var(--f-etiq);font-size:1.05rem;margin-top:.4rem}
+.drop p{color:var(--gris-txt)}
+.drop:nth-child(even){--cut:var(--accent)}
+.drop:hover h3{transform:translateX(.6rem)}
+.drop h3{transition:transform .3s var(--sec)}
+@media (max-width:820px){.drop{grid-template-columns:1fr;gap:.4rem}.drop .num b{display:inline;font-size:2rem;margin-right:.4rem}}
+
+/* ---------- Collection (défilement horizontal épinglé) ---------- */
+.collection{position:relative;background:#000}
+.collection .pin{position:relative}
+.coloris{position:absolute;inset:0;z-index:0}
+.coloris div{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--sec)}
+.coloris div.on{opacity:1}
+.track{position:relative;z-index:1}
+.panneau{position:relative;color:var(--fg,#000)}
+.ouverture{color:#fff;display:flex;flex-direction:column;justify-content:center;padding:6rem var(--pad)}
+.ouverture .sec-titre{padding:0}
+.ouverture p{max-width:32rem;margin-top:1rem;color:#d9d9d9}
+.produit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,3rem);padding:5.5rem var(--pad) 3.5rem;align-items:center}
+.produit .visuel{position:relative;aspect-ratio:4/5;max-height:76vh;width:100%;color:var(--fg)}
+.produit .visuel.nb{max-height:76vh}
+.produit .modele{position:absolute;z-index:4;top:-1.2rem;left:-.6rem;font-size:clamp(3rem,7.5vw,7.5rem);pointer-events:none;will-change:transform;color:var(--fg);mix-blend-mode:normal}
+.produit .prix{position:absolute;z-index:4;right:-1.2rem;top:12%;--r:9deg;width:9.5rem;font-size:1.6rem}
+.produit .prix small{font-size:.72rem}
+.produit .relief{aspect-ratio:4/5;z-index:2}
+.produit .modele{z-index:1}
+.produit .modele.long{font-size:clamp(2.6rem,5.4vw,5.6rem)}
+.btn-ligne{background:transparent;color:var(--fg)}
+.coffret{position:absolute;inset:8% 8% 30%;}
+.coffret img{position:absolute;width:62%;border:3px solid #000;box-shadow:8px 8px 0 #000;transition:transform .45s var(--sec)}
+.coffret img:nth-child(1){left:0;top:0;rotate:-6deg}
+.coffret img:nth-child(2){right:0;top:8%;rotate:5deg}
+.coffret img:nth-child(3){left:6%;top:42%;rotate:3deg}
+.coffret img:nth-child(4){right:4%;top:50%;rotate:-4deg}
+.coffret:hover img:nth-child(1){transform:translate(-12px,-8px)}
+.coffret:hover img:nth-child(2){transform:translate(12px,-10px)}
+.coffret:hover img:nth-child(3){transform:translate(-10px,10px)}
+.coffret:hover img:nth-child(4){transform:translate(12px,12px)}
+.fiche{max-width:34rem}
+.fiche .meta{font-family:var(--f-etiq);font-size:1rem;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.fiche h3{font-family:var(--f-display);font-weight:1000;font-size:clamp(1.9rem,3.2vw,3rem);line-height:.92;margin:.6rem 0 .8rem;text-transform:uppercase}
+.fiche .brief{font-size:1rem;opacity:.9}
+.panneau.produit:focus-visible{outline:3px solid var(--accent);outline-offset:-6px}
+.compteur{position:absolute;z-index:5;left:var(--pad);bottom:1.2rem;display:flex;align-items:center;gap:.8rem;font-family:var(--f-etiq);color:#fff;mix-blend-mode:difference}
+.compteur .prog{width:10rem;height:3px;background:rgba(255,255,255,.3)}
+.compteur .prog i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.compteur .nomc{font-weight:700}
+
+/* mode horizontal (desktop, mouvement autorisé) */
+.horizontal .collection .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.horizontal .track{display:flex;height:100vh;will-change:transform}
+.horizontal .panneau{flex:0 0 100vw;height:100vh}
+.horizontal .produit{height:100vh}
+.horizontal .produit .visuel{height:72vh;width:auto;max-width:100%;margin-inline:auto}
+.horizontal .produit .fiche{max-height:calc(100vh - 7rem);overflow:auto;padding-right:8px}
+.collection:not(.h) .compteur{display:none}
+.horizontal .collection .compteur{display:flex}
+/* mode vertical : chaque panneau garde son coloris */
+.collection.v .panneau.produit{background:var(--bg)}
+.collection.v .coloris{display:none}
+@media (max-width:900px){
+  .produit{grid-template-columns:1fr;padding-top:4rem}
+  .produit .visuel{max-height:none;aspect-ratio:4/4.4}
+  .produit .relief.visuel{aspect-ratio:4/5;width:min(100%,30rem);margin-inline:auto}
+  .produit .prix{right:.4rem;top:auto;bottom:-1.5rem;width:7.5rem;font-size:1.25rem}
+  .etiquette dl{grid-template-columns:6.4rem 1fr}
+  .barre{grid-template-columns:6.5rem 1fr 3rem}
+}
+
+/* ---------- À côté ---------- */
+.acote{background:var(--blanc);padding:7rem 0 6rem}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.2rem);padding:3rem var(--pad) 0}
+.look{position:relative}
+.look:nth-child(2){margin-top:4rem}
+.look:nth-child(3){margin-top:1.5rem}
+.look .nb{aspect-ratio:3/4;overflow:hidden}
+.look .nb .stamp{z-index:2}
+.look .paire{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--sec)}
+.look .nb:hover .paire{transform:scale(1.03)}
+.look h3{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(2rem,3.6vw,3.2rem);line-height:.9;margin-top:.8rem}
+.look p{color:var(--gris-txt);margin-top:.3rem}
+.hors-serie{margin:5rem var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:center;border:3px solid #000;padding:clamp(1rem,2.5vw,2rem);background:#000;color:#fff}
+.film{position:relative;aspect-ratio:16/9;background:#111;margin:0}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.film-cmd{position:absolute;left:.8rem;bottom:.8rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.film-son{font:inherit;font-family:var(--f-etiq);font-size:.85rem;padding:.55rem .9rem;border:2px solid #fff;background:#000;color:#fff;cursor:pointer}
+.film-son[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
+.film-son:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hors-serie h3{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(2rem,4vw,3.6rem);line-height:.9}
+.hors-serie p{margin-top:.6rem;color:#cfcfcf}
+.hors-serie .meta{font-family:var(--f-etiq);color:#9AA6FF;margin-bottom:.4rem}
+@media (max-width:820px){.looks{grid-template-columns:1fr}.look:nth-child(n){margin-top:0}.hors-serie{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--accent);color:var(--sur-accent);padding:7rem var(--pad) 3rem;clip-path:polygon(0 0,100% 3vw,100% 100%,0 100%)}
+.contact .fin{font-size:clamp(4rem,16vw,15rem)}
+.contact .phrase{font-family:var(--f-display);font-weight:900;font-size:clamp(1.4rem,2.6vw,2.2rem);margin-top:1rem;max-width:36rem;line-height:1.05}
+.liens{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.liens a{font-family:var(--f-etiq);font-weight:700;font-size:1.05rem;text-decoration:none;background:#000;color:#fff;padding:.75rem 1rem;box-shadow:5px 5px 0 #fff;transition:transform .15s,box-shadow .15s}
+.liens a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #fff}
+.liens a.sec{background:#fff;color:#000;box-shadow:5px 5px 0 #000}
+.formulaire{position:relative;margin-top:3rem;max-width:46rem;background:#fff;color:#000;border:3px solid #000;box-shadow:10px 10px 0 #000;font-family:var(--f-etiq);rotate:-.6deg}
+.formulaire .tete{display:flex;justify-content:flex-start;align-items:baseline;gap:1.2rem;background:#000;color:#fff;padding:.7rem 6rem .7rem 1rem}
+.formulaire h3{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:.9}
+.formulaire .tete span{font-size:.9rem}
+.formulaire .ligne{display:grid;grid-template-columns:9rem 1fr;border-top:2px solid #000}
+.formulaire .tete + .ligne{border-top:0}
+.formulaire .ligne span{font-weight:700;font-size:1rem;padding:.85rem 1rem;border-right:2px solid #000;background:var(--beton)}
+.formulaire input,.formulaire textarea{font:inherit;font-family:var(--f-texte);font-size:1.05rem;border:0;padding:.85rem 1rem;background:#fff;color:#000;border-radius:0;width:100%;min-width:0}
+.formulaire textarea{resize:vertical;min-height:9rem}
+.formulaire input:focus-visible,.formulaire textarea:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;background:#F3F5FF}
+.formulaire .pied-form{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:2px solid #000;padding:1rem;background:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 6px) left bottom/7rem 0 no-repeat}
+.formulaire .pied-form p{font-size:.9rem}
+.formulaire button{font:inherit;font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-size:1.35rem;letter-spacing:.01em;background:var(--accent);color:var(--sur-accent);border:3px solid #000;padding:.6rem 1.2rem;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .15s,box-shadow .15s}
+.formulaire button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+.formulaire button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.formulaire .sticker{position:absolute;right:-2.2rem;top:-2.6rem;width:7.2rem;font-size:1.05rem;--r:11deg;background:#fff;color:#000}
+.formulaire .piege{position:absolute;left:-9999px}
+@media (max-width:640px){
+  .formulaire{rotate:0deg;box-shadow:6px 6px 0 #000}
+  .formulaire .ligne{grid-template-columns:1fr}
+  .formulaire .ligne span{border-right:0;border-bottom:2px solid #000;padding:.5rem 1rem}
+  .formulaire .tete span{display:none}
+  .formulaire .sticker{right:-.4rem;top:-3.2rem;width:5.8rem;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){.formulaire{rotate:0deg}}
+.pied{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:5rem;font-family:var(--f-etiq);font-size:.9rem;border-top:3px solid #000;padding-top:1rem}
+
+/* ---------- Mouvement réduit : tout est visible, rien ne bouge ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .stamp,.js .etiquette .imp{opacity:1}
+  .js .cut::after{display:none}
+  .js .hero-nom .lettre{transform:none}
+  .js .barre .jauge i{transform:scaleX(var(--v))}
+  .marquee .rail{transform:none!important}
+}
+</style>
 </head>
-<body id="top">
-  <div class="scroll-video-layer" id="scrollVideoLayer" aria-hidden="true">
-    <video
-      id="scrollVideo"
-      muted
-      playsinline
-      preload="auto"
-      poster="Image/portfolio-scroll-poster.webp"
-      aria-hidden="true"
-      tabindex="-1"
-      webkit-playsinline
-    >
-      <source src="Image/portfolio-scroll-mobile.mp4" type="video/mp4" media="(max-width: 700px)">
-      <source src="Image/portfolio-scroll.webm" type="video/webm">
-      <source src="Image/portfolio-scroll.mp4" type="video/mp4">
-    </video>
-  </div>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 
-  <div class="page-shell">
-    <header class="topbar" aria-label="Navigation principale">
-      <a class="brand-lockup" href="#top" aria-label="Retour à l'accueil">
-        <img class="brand-mark" src="Image/moi.jpeg" alt="Photo de Justin Walme">
-        <span>
-          <strong>Justin Walme</strong>
-          <small>Data cockpit</small>
-        </span>
-      </a>
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Justin Walme, retour à l'accueil">JW</a>
+  <nav aria-label="Sections">
+    <a href="#saison">Saison</a>
+    <a href="#collection">Collection</a>
+    <a href="#a-cote">À côté</a>
+    <a href="#contact">Contact</a>
+    <a class="cv" id="lien-cv-haut" href="#">CV</a>
+  </nav>
+</header>
 
-      <nav class="main-nav" aria-label="Sections">
-        <a href="#profile">
-          <span class="fr">Profil</span>
-          <span class="en">Profile</span>
-        </a>
-        <a href="#skills">
-          <span class="fr">Compétences</span>
-          <span class="en">Skills</span>
-        </a>
-        <a href="#timeline">
-          <span class="fr">Parcours</span>
-          <span class="en">Journey</span>
-        </a>
-        <a href="#projects">
-          <span class="fr">Projets</span>
-          <span class="en">Projects</span>
-        </a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="toolbar">
-        <button class="icon-button" type="button" id="languageToggle" aria-label="Changer la langue" title="Langue">
-          <i data-lucide="languages"></i>
-          <span>EN</span>
-        </button>
+<main>
+  <!-- ACCUEIL -->
+  <section class="hero" id="accueil" aria-labelledby="nom">
+    <h1 class="hero-nom display" id="nom">
+      <span class="sr">Justin Walme</span>
+      <span class="ligne l1" aria-hidden="true"><span data-split>Justin</span></span>
+      <span class="ligne l2" aria-hidden="true"><span data-split>Walme</span></span>
+    </h1>
+    <figure class="hero-portrait photo-reelle" id="portrait">
+      <img id="photo" alt="Portrait de Justin Walme">
+      <span class="tag">Look 01, saison 26/27</span>
+    </figure>
+    <span class="sticker stamp" id="st-hero">Saison 26/27<small>Master MSID</small></span>
+    <div class="hero-pied">
+      <div>
+        <p class="acc" id="accroche"></p>
+        <p class="pres" id="presentation"></p>
+        <a class="defile-hint" href="#saison">Voir la saison</a>
       </div>
-    </header>
-
-    <main>
-      <section class="hero-section" id="hero" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="status-dot"></span>
-              <span class="fr">Master MSID à l'EMLV · Alternance chez ITME depuis septembre 2026</span>
-              <span class="en">EMLV MSID master's student · Apprentice at ITME since September 2026</span>
-            </p>
-            <h1 id="hero-title">
-              <span class="fr">Transformer les données en décisions lisibles, utiles et actionnables.</span>
-              <span class="en">Turning data into readable, useful and actionable decisions.</span>
-            </h1>
-            <p class="hero-lede">
-              <span class="fr">Je conçois des tableaux de bord Power BI, structure les données et crée des indicateurs pour aider les équipes métier à piloter leur activité.</span>
-              <span class="en">I design Power BI dashboards, structure data and build indicators to help business teams monitor their activity.</span>
-            </p>
-            <div class="hero-actions">
-              <a class="primary-action" href="#projects">
-                <i data-lucide="bar-chart-3"></i>
-                <span class="fr">Explorer les projets</span>
-                <span class="en">Explore projects</span>
-              </a>
-              <a class="secondary-action" href="#contact">
-                <i data-lucide="send"></i>
-                <span class="fr">Échanger sur mes projets</span>
-                <span class="en">Discuss my work</span>
-              </a>
-            </div>
-          </div>
-
-          <aside class="command-panel" aria-label="Indicateurs de profil">
-            <div class="panel-header">
-              <span class="fr">INDICATEURS_PROFIL</span>
-              <span class="en">PROFILE_METRICS</span>
-              <strong>
-                <span class="fr">Vue active</span>
-                <span class="en">Live view</span>
-              </strong>
-            </div>
-            <div class="metric-grid">
-              <div class="metric">
-                <span class="fr">Projets</span>
-                <span class="en">Projects</span>
-                <strong>06</strong>
-                <small>Power BI / Web / Communication</small>
-              </div>
-              <div class="metric">
-                <span class="fr">Parcours actuel</span>
-                <span class="en">Current path</span>
-                <strong>MSID</strong>
-                <small>EMLV · ITME</small>
-              </div>
-              <div class="metric">
-                <span class="fr">Compétences techniques</span>
-                <span class="en">Technical skills</span>
-                <strong>10+</strong>
-                <small>Power BI, SQL, Python, R</small>
-              </div>
-              <div class="metric">
-                <span class="fr">Langues</span>
-                <span class="en">Languages</span>
-                <strong>FR/EN</strong>
-                <small>
-                  <span class="fr">Portfolio bilingue</span>
-                  <span class="en">Bilingual portfolio</span>
-                </small>
-              </div>
-            </div>
-            <div class="signal-strip" aria-hidden="true">
-              <span style="--value: 72%"></span>
-              <span style="--value: 88%"></span>
-              <span style="--value: 54%"></span>
-              <span style="--value: 96%"></span>
-              <span style="--value: 64%"></span>
-              <span style="--value: 80%"></span>
-              <span style="--value: 43%"></span>
-              <span style="--value: 91%"></span>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="content-band" id="profile" aria-labelledby="profile-title">
-        <div class="section-heading">
-          <p class="section-kicker">01 / PROFILE</p>
-          <h2 id="profile-title">
-            <span class="fr">Un profil orienté exploitation, qualité et visualisation des données.</span>
-            <span class="en">A profile focused on data processing, quality and visualization.</span>
-          </h2>
-        </div>
-        <div class="profile-layout">
-          <div class="text-panel">
-            <p class="fr">Je suis Justin Walme, étudiant en Master Management des Systèmes d'Information et des Datas (MSID) à l'EMLV depuis le 14 septembre 2026. Après un BUT Science des Données à l'IUT Paris Rives de Seine, je poursuis un parcours à la croisée de la Business Intelligence, du pilotage des SI et des usages métier de la donnée.</p>
-            <p class="fr">Depuis le 7 septembre 2026, je réalise mon alternance chez ITME, au sein du Groupement Les Mousquetaires. Auparavant, chez IMMO Mousquetaires, j'ai contribué à des tableaux de bord Power BI, à des flux ETL Power Query, à la modélisation de données et à des KPI en DAX.</p>
-            <p class="fr">Ce portfolio rassemble des projets et des livrables qui montrent ma façon de travailler : comprendre le besoin, préparer les données, construire des indicateurs fiables et rendre les résultats lisibles.</p>
-            <p class="fr">Mon projet professionnel est d'évoluer vers des fonctions liées au pilotage des systèmes d'information et de la donnée : consultant BI, analyste SI ou chef de projet data. J'aime relier la technique à la décision : nettoyer, structurer, mesurer, visualiser, puis expliquer.</p>
-            <p class="en">I am Justin Walme, an MSID master's student in Management of Information Systems and Data at EMLV since September 14, 2026. After completing a Data Science degree at IUT Paris Rives de Seine, I am building on my experience in Business Intelligence, information systems and the practical use of data.</p>
-            <p class="en">Since September 7, 2026, I have been an apprentice at ITME within Groupement Les Mousquetaires. Previously, at IMMO Mousquetaires, I worked on Power BI dashboards, Power Query ETL flows, data modeling and DAX KPIs.</p>
-            <p class="en">This portfolio brings together projects and deliverables that show how I work: understanding the need, preparing data, building reliable indicators and making results easy to understand.</p>
-            <p class="en">My professional goal is to move toward roles connected to information systems and data management: BI consultant, IS analyst or data project manager. I enjoy connecting technical work to decision-making: cleaning, structuring, measuring, visualizing and explaining.</p>
-          </div>
-          <div class="focus-list" aria-label="Domaines de spécialisation">
-            <article>
-              <i data-lucide="database"></i>
-              <h3>Data management</h3>
-              <p>ETL, contrôle qualité, structure de données, préparation analytique.</p>
-            </article>
-            <article>
-              <i data-lucide="pie-chart"></i>
-              <h3>Business intelligence</h3>
-              <p>Power BI, Power Query, DAX, modélisation, préparation des données, reporting et expérience utilisateur.</p>
-            </article>
-            <article>
-              <i data-lucide="code-2"></i>
-              <h3>Analytics coding</h3>
-              <p>Python, SQL, R, DAX et langage M, avec une utilisation forte en complément de la BI notamment sur la préparation des données lourdes.</p>
-            </article>
-            <article>
-              <i data-lucide="presentation"></i>
-              <h3>Communication métier</h3>
-              <p>Restitution orale, rédaction de rapports et accompagnement des utilisateurs.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="content-band passions-band" id="passions" aria-labelledby="passions-title">
-        <div class="section-heading">
-          <p class="section-kicker">02 / PERSONAL SIGNALS</p>
-          <h2 id="passions-title">
-            <span class="fr">Au-delà de la data</span>
-            <span class="en">Beyond data</span>
-          </h2>
-          <p class="section-intro fr">Des passions qui nourrissent ma curiosité, ma discipline et mon ouverture.</p>
-          <p class="section-intro en">Passions that fuel my curiosity, discipline and openness.</p>
-        </div>
-        <div class="passions-grid">
-          <article class="passion-card" tabindex="0">
-            <i data-lucide="footprints"></i>
-            <span class="passion-index">01</span>
-            <h3>Sneakers</h3>
-            <p class="fr">Design, culture et attention portée aux détails.</p>
-            <p class="en">Design, culture and attention to detail.</p>
-          </article>
-          <article class="passion-card" tabindex="0">
-            <i data-lucide="dumbbell"></i>
-            <span class="passion-index">02</span>
-            <h3>Sport</h3>
-            <p class="fr">Tennis et entraînement en salle pour la régularité et le dépassement de soi.</p>
-            <p class="en">Tennis and gym training for consistency and self-improvement.</p>
-          </article>
-          <article class="passion-card" tabindex="0">
-            <i data-lucide="plane"></i>
-            <span class="passion-index">03</span>
-            <h3>
-              <span class="fr">Voyage</span>
-              <span class="en">Travel</span>
-            </h3>
-            <p class="fr">Découvrir de nouveaux environnements, cultures et perspectives.</p>
-            <p class="en">Discovering new environments, cultures and perspectives.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="content-band value-band" id="value" aria-labelledby="value-title">
-        <div class="section-heading">
-          <p class="section-kicker">03 / VALUE</p>
-          <h2 id="value-title">
-            <span class="fr">Ce que je peux apporter</span>
-            <span class="en">What I can bring</span>
-          </h2>
-        </div>
-        <div class="value-layout">
-          <div class="value-grid">
-            <article class="value-card">
-              <i data-lucide="layout-dashboard"></i>
-              <p class="fr">Créer des tableaux de bord Power BI lisibles et utiles aux métiers.</p>
-              <p class="en">Create clear and useful Power BI dashboards for business teams.</p>
-            </article>
-            <article class="value-card">
-              <i data-lucide="database-zap"></i>
-              <p class="fr">Nettoyer, structurer et fiabiliser les données.</p>
-              <p class="en">Clean, structure and improve data reliability.</p>
-            </article>
-            <article class="value-card">
-              <i data-lucide="sigma"></i>
-              <p class="fr">Construire des indicateurs DAX cohérents.</p>
-              <p class="en">Build consistent DAX indicators.</p>
-            </article>
-            <article class="value-card">
-              <i data-lucide="workflow"></i>
-              <p class="fr">Automatiser des traitements avec Power Query.</p>
-              <p class="en">Automate data preparation with Power Query.</p>
-            </article>
-            <article class="value-card">
-              <i data-lucide="messages-square"></i>
-              <p class="fr">Traduire un besoin métier en reporting exploitable.</p>
-              <p class="en">Turn business needs into usable reporting.</p>
-            </article>
-          </div>
-
-          <aside class="experience-card">
-            <p class="section-kicker">BUSINESS_INTELLIGENCE</p>
-            <h3>
-              <span class="fr">Expérience BI - IMMO Mousquetaires (2024-2026)</span>
-              <span class="en">Business Intelligence experience - IMMO Mousquetaires (2024-2026)</span>
-            </h3>
-            <ul class="experience-list">
-              <li>
-                <span class="fr">Développement de tableaux de bord Power BI.</span>
-                <span class="en">Power BI dashboard development.</span>
-              </li>
-              <li>
-                <span class="fr">Modélisation de données et structuration de rapports.</span>
-                <span class="en">Data modeling and report structuring.</span>
-              </li>
-              <li>
-                <span class="fr">Création de mesures et indicateurs en DAX.</span>
-                <span class="en">Creation of DAX measures and indicators.</span>
-              </li>
-              <li>
-                <span class="fr">Automatisation de flux avec Power Query.</span>
-                <span class="en">Flow automation with Power Query.</span>
-              </li>
-              <li>
-                <span class="fr">Collaboration avec les équipes métier.</span>
-                <span class="en">Collaboration with business teams.</span>
-              </li>
-            </ul>
-          </aside>
-        </div>
-      </section>
-
-      <section class="content-band alt-band" id="skills" aria-labelledby="skills-title">
-        <div class="section-heading">
-          <p class="section-kicker">04 / TECH STACK</p>
-          <h2 id="skills-title">
-            <span class="fr">Compétences structurées comme un tableau de bord.</span>
-            <span class="en">Skills structured like a dashboard.</span>
-          </h2>
-        </div>
-
-        <div class="skills-dashboard">
-          <div class="skills-column">
-            <h3>Data & BI</h3>
-            <div class="skill-row" style="--score: 90%">
-              <span>Power BI / Power Query / DAX</span>
-              <strong>90</strong>
-            </div>
-            <div class="skill-row" style="--score: 85%">
-              <span>Excel</span>
-              <strong>85</strong>
-            </div>
-            <div class="skill-row" style="--score: 78%">
-              <span>Python data stack</span>
-              <strong>78</strong>
-            </div>
-            <div class="skill-row" style="--score: 75%">
-              <span>SQL / R</span>
-              <strong>75</strong>
-            </div>
-            <div class="skill-row" style="--score: 70%">
-              <span>Dataiku / MyReport</span>
-              <strong>70</strong>
-            </div>
-          </div>
-
-          <div class="skills-column">
-            <h3>Analysis</h3>
-            <div class="skill-row" style="--score: 90%">
-              <span>Reporting BI</span>
-              <strong>90</strong>
-            </div>
-            <div class="skill-row" style="--score: 88%">
-              <span>Nettoyage des données</span>
-              <strong>88</strong>
-            </div>
-            <div class="skill-row" style="--score: 85%">
-              <span>Qualité des données</span>
-              <strong>85</strong>
-            </div>
-            <div class="skill-row" style="--score: 85%">
-              <span>Reporting</span>
-              <strong>85</strong>
-            </div>
-            <div class="skill-row" style="--score: 65%">
-              <span>Gestion de projet</span>
-              <strong>65</strong>
-            </div>
-          </div>
-
-          <div class="language-panel">
-            <h3>Languages</h3>
-            <div class="language-grid">
-              <span><strong>FR</strong> Native</span>
-              <span><strong>EN</strong> B1</span>
-              <span><strong>ES</strong> A2</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="content-band" id="timeline" aria-labelledby="timeline-title">
-        <div class="section-heading">
-          <p class="section-kicker"><span class="fr">05 / PARCOURS</span><span class="en">05 / JOURNEY</span></p>
-          <h2 id="timeline-title">
-            <span class="fr">Une formation et une expérience qui avancent ensemble.</span>
-            <span class="en">Education and experience moving forward together.</span>
-          </h2>
-        </div>
-
-        <div class="journey-map">
-          <article class="journey-origin">
-            <div class="journey-logo"><img src="Image/René Cassin.png" alt="Logo du lycée René Cassin" loading="lazy"></div>
-            <div class="journey-copy">
-              <span class="journey-date">2023</span>
-              <h3>Lycée René Cassin</h3>
-              <p class="fr">Baccalauréat, spécialités mathématiques et physique-chimie, obtenu avec mention. Le socle commun de mon parcours.</p>
-              <p class="en">Baccalaureate with mathematics and physics-chemistry specializations, awarded with honors. The common starting point of my journey.</p>
-            </div>
-          </article>
-
-          <div class="journey-fork" aria-hidden="true"></div>
-          <div class="journey-branch-labels" aria-hidden="true">
-            <span class="fr">Formation</span><span class="fr">Alternance</span>
-            <span class="en">Education</span><span class="en">Work placement</span>
-          </div>
-
-          <div class="journey-pair">
-            <article class="journey-step journey-step--education">
-              <div class="journey-logo"><img src="Image/Iut paris rives de seine.png" alt="Logo de l'IUT Paris Rives de Seine" loading="lazy"></div>
-              <div class="journey-copy">
-                <span class="journey-track"><span class="fr">Formation</span><span class="en">Education</span></span>
-                <span class="journey-date">2023 - 2026</span>
-                <h3>BUT Science des Données</h3>
-                <p>IUT Paris Rives de Seine</p>
-                <p class="fr">Statistiques, ETL, modélisation, visualisation et projets appliqués en Python, R et SQL.</p>
-                <p class="en">Statistics, ETL, modeling, visualization and applied projects in Python, R and SQL.</p>
-              </div>
-            </article>
-            <article class="journey-step journey-step--work">
-              <div class="journey-logo"><img src="Image/IMMO Mousquetaires.png" alt="Logo d'IMMO Mousquetaires" loading="lazy"></div>
-              <div class="journey-copy">
-                <span class="journey-track"><span class="fr">Alternance</span><span class="en">Work placement</span></span>
-                <span class="journey-date">10/2024 - 09/2026</span>
-                <h3>Consultant Power BI</h3>
-                <p>IMMO Mousquetaires</p>
-                <p class="fr">Tableaux de bord, schémas en étoile, flux Power Query, mesures DAX et collaboration métier.</p>
-                <p class="en">Dashboards, star schemas, Power Query flows, DAX measures and collaboration with business teams.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="journey-pair journey-pair--current">
-            <article class="journey-step journey-step--education">
-              <div class="journey-logo"><img src="Image/EMLV.png" alt="Logo de l'EMLV" loading="lazy"></div>
-              <div class="journey-copy">
-                <span class="journey-track"><span class="fr">Formation actuelle</span><span class="en">Current education</span></span>
-                <span class="journey-date"><span class="fr">Depuis le 14/09/2026</span><span class="en">Since 09/14/2026</span></span>
-                <h3>Master MSID</h3>
-                <p>EMLV</p>
-                <p class="fr">Management des Systèmes d'Information et des Datas.</p>
-                <p class="en">Management of Information Systems and Data.</p>
-              </div>
-            </article>
-            <article class="journey-step journey-step--work">
-              <div class="journey-logo"><img src="Image/ITME:Groupement Mousquetaires.svg" alt="Logo du Groupement Les Mousquetaires, ITME" loading="lazy"></div>
-              <div class="journey-copy">
-                <span class="journey-track"><span class="fr">Alternance actuelle</span><span class="en">Current work placement</span></span>
-                <span class="journey-date"><span class="fr">Depuis le 07/09/2026</span><span class="en">Since 09/07/2026</span></span>
-                <h3>ITME</h3>
-                <p>Groupement Les Mousquetaires</p>
-                <p class="fr">Nouvelle étape professionnelle menée en parallèle du master MSID.</p>
-                <p class="en">A new professional chapter alongside the MSID master's program.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="content-band alt-band" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="section-kicker">06 / PROJECTS</p>
-            <h2 id="projects-title">
-              <span class="fr">Preuves concrètes, livrables et méthodes.</span>
-              <span class="en">Concrete proof, deliverables and methods.</span>
-            </h2>
-          </div>
-          <div class="filter-tabs" role="list" aria-label="Filtres projet">
-            <button type="button" class="active" data-filter="all">All</button>
-            <button type="button" data-filter="data">Data</button>
-            <button type="button" data-filter="web">Web</button>
-            <button type="button" data-filter="communication">Com</button>
-          </div>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card" data-category="data">
-            <img src="Image/nba_dashboard1.JPG" alt="Aperçu du tableau de bord NBA Power BI">
-            <div class="project-body">
-              <div class="project-meta-line">
-                <span>Power BI</span>
-                <span>ETL</span>
-                <span>DAX</span>
-              </div>
-              <h3>Analyse NBA avec Power BI</h3>
-              <p class="fr">Dashboard Power BI complet intégrant nettoyage, modélisation, mesures DAX et analyse comparative des équipes et joueurs NBA.</p>
-              <p class="en">Complete Power BI dashboard including data cleaning, modeling, DAX measures and comparative analysis of NBA teams and players.</p>
-              <button type="button" class="project-link" data-dialog="nbaDialog">
-                <span class="fr">Voir le détail</span>
-                <span class="en">View details</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="data">
-            <img src="Image/SNCF-p1.jpeg" alt="Aperçu du tableau de bord SNCF">
-            <div class="project-body">
-              <div class="project-meta-line">
-                <span>Power BI</span>
-                <span>Excel</span>
-                <span>ETL</span>
-              </div>
-              <h3>Étude SNCF - incidents matériel roulant</h3>
-              <p class="fr">Tableau de bord Power BI sur les incidents matériels SNCF : nettoyage des données, suivi des temps de résolution, analyse des défaillances et construction d'indicateurs de pilotage.</p>
-              <p class="en">Power BI dashboard on SNCF equipment incidents: data cleaning, resolution time monitoring, failure analysis and management indicators.</p>
-              <button type="button" class="project-link" data-dialog="sncfDialog">
-                <span class="fr">Voir le détail</span>
-                <span class="en">View details</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="data">
-            <img src="Image/Inser pro page 1.png" alt="Page de garde du rapport Power BI sur l'insertion professionnelle">
-            <div class="project-body">
-              <div class="project-meta-line">
-                <span>Power BI</span>
-                <span>DAX</span>
-                <span>Data Viz</span>
-              </div>
-              <h3>Insertion professionnelle des diplômés</h3>
-              <p class="fr">Tableau de bord interactif sur l'insertion des diplômés : taux d'emploi, secteurs, rémunérations, poursuite d'études et indicateurs de décision.</p>
-              <p class="en">Interactive dashboard on graduate employment: employment rates, sectors, salaries, further studies and decision-making indicators.</p>
-              <button type="button" class="project-link" data-dialog="insertionDialog">
-                <span class="fr">Voir le détail</span>
-                <span class="en">View details</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="data">
-            <img src="Image/BTC page 1.png" alt="Page de garde du rapport Power BI sur le Bitcoin">
-            <div class="project-body">
-              <div class="project-meta-line">
-                <span>Power BI</span>
-                <span>Finance</span>
-                <span>DAX</span>
-              </div>
-              <h3>Analyse du marché du Bitcoin</h3>
-              <p class="fr">Rapport Power BI sur l'évolution du Bitcoin : tendances historiques, variations, volatilité et indicateurs financiers interactifs.</p>
-              <p class="en">Power BI report on Bitcoin evolution: historical trends, variations, volatility and interactive financial indicators.</p>
-              <button type="button" class="project-link" data-dialog="bitcoinDialog">
-                <span class="fr">Voir le détail</span>
-                <span class="en">View details</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web">
-            <img src="Image/architecture.JPG" alt="Architecture du site e-portfolio">
-            <div class="project-body">
-              <div class="project-meta-line">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>UX</span>
-              </div>
-              <h3>Création de l'e-portfolio</h3>
-              <p class="fr">Conception d'un portfolio numérique responsive : structure de page, ergonomie, accessibilité, identité visuelle et mise en valeur des projets.</p>
-              <p class="en">Design of a responsive digital portfolio: page structure, usability, accessibility, visual identity and project presentation.</p>
-              <button type="button" class="project-link" data-dialog="portfolioDialog">
-                <span class="fr">Voir le détail</span>
-                <span class="en">View details</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="communication">
-            <img src="Image/animation_poster.png" alt="Affiche du projet d'animation sur l'apprentissage des langues">
-            <div class="project-body">
-              <div class="project-meta-line">
-                <span>Storyboard</span>
-                <span>Research</span>
-                <span>Video</span>
-              </div>
-              <h3>Animation - Apprendre une langue</h3>
-              <p class="fr">Projet de communication combinant recherche, storyboard et montage pour déconstruire un stéréotype sur l'apprentissage des langues.</p>
-              <p class="en">Communication project combining research, storyboard and editing to challenge a stereotype about language learning.</p>
-              <button type="button" class="project-link" data-dialog="animationDialog">
-                <span class="fr">Voir le détail</span>
-                <span class="en">View details</span>
-                <i data-lucide="arrow-up-right"></i>
-              </button>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <section class="content-band contact-band" id="contact" aria-labelledby="contact-title">
-        <div class="section-heading">
-          <p class="section-kicker">07 / CONTACT</p>
-          <h2 id="contact-title">
-            <span class="fr">Échangeons autour de la data, de la BI et des systèmes d'information.</span>
-            <span class="en">Let's talk about data, BI and information systems.</span>
-          </h2>
-        </div>
-        <div class="contact-grid">
-          <a href="mailto:walmejustin@gmail.com">
-            <i data-lucide="mail"></i>
-            <span>walmejustin@gmail.com</span>
-          </a>
-          <a href="https://www.linkedin.com/in/justin-walme-4ab0a62b7" target="_blank" rel="noreferrer">
-            <i data-lucide="external-link"></i>
-            <span>LinkedIn</span>
-          </a>
-        </div>
-
-        <form method="post" data-netlify="true" name="portfolio-contact-data" class="contact-form">
-          <input type="hidden" name="form-name" value="portfolio-contact-data">
-          <p class="hidden-field">
-            <label>Ne pas remplir : <input name="bot-field"></label>
-          </p>
-          <div class="form-intro">
-            <span class="section-kicker">MESSAGE_INPUT</span>
-            <h3>
-              <span class="fr">Proposer un échange</span>
-              <span class="en">Suggest a conversation</span>
-            </h3>
-          </div>
-          <div class="form-grid">
-            <label>
-              <span class="fr">Nom</span>
-              <span class="en">Name</span>
-              <input type="text" name="nom" autocomplete="name" required>
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-          </div>
-          <label>
-            <span class="fr">Message</span>
-            <span class="en">Message</span>
-            <textarea name="message" rows="5" required></textarea>
-          </label>
-          <button class="primary-action" type="submit">
-            <i data-lucide="send"></i>
-            <span class="fr">Envoyer le message</span>
-            <span class="en">Send message</span>
-          </button>
-        </form>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <span>Justin Walme - Data Science Portfolio</span>
-      <a href="#top">
-        <span class="fr">Retour en haut</span>
-        <span class="en">Back to top</span>
-      </a>
-    </footer>
-  </div>
-
-  <dialog class="project-dialog" id="nbaDialog">
-    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
-    <h2>Analyse NBA avec Power BI</h2>
-    <p class="fr">Dashboard Power BI complet intégrant nettoyage, modélisation, mesures DAX et analyse comparative des équipes et joueurs NBA.</p>
-    <p class="en">Complete Power BI dashboard including data cleaning, modeling, DAX measures and comparative analysis of NBA teams and players.</p>
-    <div class="dialog-video">
-      <video controls preload="metadata" poster="Image/nba_dashboard1.JPG" playsinline>
-        <source src="https://github.com/JW0310/E-portfolio/releases/download/assets-v2/Demo.PBI.mp4" type="video/mp4">
-        Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-      </video>
+      <dl class="sortie" aria-label="En ce moment">
+        <dt>En cours</dt><dd id="en-cours"></dd>
+        <dt>Langues</dt><dd id="langues"></dd>
+      </dl>
     </div>
-    <div class="dialog-actions">
-      <a href="document/Rapport_SAE_SID.pbix" download>
-        <span class="fr">Télécharger le fichier</span>
-        <span class="en">Download file</span>
-      </a>
-      <a href="document/Rapport SAE SID.pdf" download>
-        <span class="fr">Voir le rapport</span>
-        <span class="en">View report</span>
-      </a>
-    </div>
-  </dialog>
+  </section>
 
-  <dialog class="project-dialog" id="portfolioDialog">
-    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
-    <h2>Création de l'e-portfolio</h2>
-    <p class="fr">Conception d'un portfolio numérique responsive : structure de page, ergonomie, accessibilité, identité visuelle et mise en valeur des projets.</p>
-    <p class="en">Design of a responsive digital portfolio: page structure, usability, accessibility, visual identity and project presentation.</p>
-    <div class="dialog-image-row">
-      <img src="Image/architecture.JPG" alt="Architecture du site">
-      <img src="Image/code.JPG" alt="Capture de code">
-    </div>
-  </dialog>
+  <div class="marquee" aria-hidden="true"><div class="rail" id="rail-1"></div></div>
 
-  <dialog class="project-dialog" id="sncfDialog">
-    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
-    <h2>Étude SNCF - incidents et défauts du matériel roulant</h2>
-    <p class="fr">Tableau de bord Power BI sur les incidents matériels SNCF : nettoyage des données, suivi des temps de résolution, analyse des défaillances et construction d'indicateurs de pilotage.</p>
-    <p class="en">Power BI dashboard on SNCF equipment incidents: data cleaning, resolution time monitoring, failure analysis and management indicators.</p>
-    <div class="dialog-image-row report-gallery">
-      <img src="Image/SNCF-p1.jpeg" alt="Page 1 du tableau de bord SNCF">
-      <img src="Image/SNCF-p2.jpeg" alt="Page 2 du tableau de bord SNCF">
-      <img src="Image/SNCF-p3.jpeg" alt="Page 3 du tableau de bord SNCF">
-    </div>
-    <div class="dialog-actions">
-      <a href="#contact">
-        <span class="fr">Proposer un échange</span>
-        <span class="en">Suggest a conversation</span>
-      </a>
-    </div>
-  </dialog>
+  <!-- SAISON / PARCOURS -->
+  <section class="saison" id="saison" aria-labelledby="t-saison">
+    <h2 class="sec-titre display cut" id="t-saison" style="--cut:var(--beton)">La saison</h2>
+    <p class="sec-intro">Quatre sorties, de la plus ancienne à la plus récente. Chaque étape a nourri la suivante.</p>
+    <ol class="drops" id="drops"></ol>
+  </section>
 
-  <dialog class="project-dialog" id="insertionDialog">
-    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
-    <h2>Analyse de l'insertion professionnelle des diplômés</h2>
-    <p class="fr">Projet de Data Visualisation visant à transformer un jeu de données complexe en outil d'aide à la décision. Le rapport permet d'analyser les taux d'insertion, les secteurs professionnels, les rémunérations, la poursuite d'études et différents profils de diplômés.</p>
-    <p class="en">Data Visualization project turning a complex dataset into a decision-support tool. The report analyzes employment rates, professional sectors, salaries, further studies and different graduate profiles.</p>
-    <div class="dialog-image-row report-gallery">
-      <img src="Image/Inser pro page 1.png" alt="Page 1 du rapport insertion professionnelle">
-      <img src="Image/Inser pro page 2.png" alt="Page 2 du rapport insertion professionnelle">
+  <!-- COLLECTION / PROJETS -->
+  <section class="collection" id="collection" aria-labelledby="t-collection">
+    <div class="pin">
+      <div class="coloris" id="coloris" aria-hidden="true"></div>
+      <div class="track" id="track">
+        <div class="panneau ouverture">
+          <h2 class="sec-titre display" id="t-collection">La collection</h2>
+          <p>Six projets, présentés comme des sorties. Chaque fiche dit ce qu'il y a dedans, ce que ça donne, et le défaut connu.</p>
+        </div>
+      </div>
+      <div class="compteur" aria-hidden="true"><span id="cpt">01 / 06</span><span class="prog"><i id="prog"></i></span><span class="nomc" id="cpt-nom"></span></div>
     </div>
-  </dialog>
+  </section>
 
-  <dialog class="project-dialog" id="bitcoinDialog">
-    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
-    <h2>Analyse du marché du Bitcoin</h2>
-    <p class="fr">Rapport interactif sur l'évolution du Bitcoin à partir de données financières historiques. Le dashboard met en évidence les tendances, les périodes de croissance ou de correction, la volatilité et les principaux indicateurs financiers.</p>
-    <p class="en">Interactive report on Bitcoin evolution based on historical financial data. The dashboard highlights trends, growth and correction periods, volatility and key financial indicators.</p>
-    <div class="dialog-image-row report-gallery">
-      <img src="Image/BTC page 1.png" alt="Page 1 du rapport Bitcoin">
-      <img src="Image/BTC page 2.png" alt="Page 2 du rapport Bitcoin">
-      <img src="Image/BTC page 3.png" alt="Page 3 du rapport Bitcoin">
+  <div class="marquee inverse" aria-hidden="true"><div class="rail" id="rail-2"></div></div>
+
+  <!-- À CÔTÉ -->
+  <section class="acote" id="a-cote" aria-labelledby="t-acote">
+    <h2 class="sec-titre display cut" id="t-acote" style="--cut:#fff">À côté</h2>
+    <p class="sec-intro">Ce qui occupe le reste du temps.</p>
+    <div class="looks" id="looks"></div>
+    <article class="hors-serie">
+      <figure class="film">
+        <video id="film" src="Image/drop/film-spotify.mp4" poster="Image/drop/film-spotify-poster.jpg" muted loop playsinline preload="metadata" aria-label="Film conceptuel de 48 secondes pour un service de musique"></video>
+        <div class="film-cmd">
+          <button type="button" class="film-son" id="film-pause" aria-pressed="false">Mettre en pause</button>
+          <button type="button" class="film-son" id="film-son" aria-pressed="false">Activer le son</button>
+        </div>
+      </figure>
+      <div>
+        <p class="meta">Hors-série, projet personnel</p>
+        <h3 id="crea-titre"></h3>
+        <p id="crea-texte"></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="t-contact">
+    <h2 class="fin display cut" id="t-contact" style="--cut:var(--accent)">Fin du drop</h2>
+    <p class="phrase" id="phrase-contact"></p>
+    <div class="liens">
+      <a id="mail" href="#">Écrire un e-mail</a>
+      <a id="linkedin" class="sec" href="#" target="_blank" rel="noopener">Voir le profil LinkedIn<span class="sr"> (nouvel onglet)</span></a>
+      <a id="cv-fr" class="sec" href="#">Télécharger le CV (PDF)</a>
+      <a id="cv-en" class="sec" href="#">Download the CV in English (PDF)</a>
     </div>
-  </dialog>
+    <form class="formulaire" method="post" name="portfolio-contact-data" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="t-form">
+      <input type="hidden" name="form-name" value="portfolio-contact-data">
+      <p class="piege"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="tete"><h3 id="t-form">Bon de commande</h3><span aria-hidden="true">Réf. JW-26/27</span></div>
+      <label class="ligne"><span>Nom</span><input type="text" name="nom" autocomplete="name" required></label>
+      <label class="ligne"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="ligne msg"><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+      <div class="pied-form">
+        <p>Tous les champs sont obligatoires.</p>
+        <button type="submit">Envoyer le message</button>
+      </div>
+      <span class="sticker" aria-hidden="true">Taille unique<small>Réponse par <span style="white-space:nowrap">e-mail</span></small></span>
+    </form>
+    <footer class="pied"><span>Justin Walme, 2026</span><span>Visuels générés avec Nano Banana</span></footer>
+  </section>
+</main>
 
-  <dialog class="project-dialog" id="animationDialog">
-    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
-    <h2>Animation - Faut-il être jeune pour apprendre une langue ?</h2>
-    <p class="fr">Projet de communication combinant recherche, storyboard et montage pour déconstruire un stéréotype sur l'apprentissage des langues.</p>
-    <p class="en">Communication project combining research, storyboard and editing to challenge a stereotype about language learning.</p>
-    <div class="dialog-video">
-      <video controls preload="metadata" poster="Image/animation_poster.png" playsinline>
-        <source src="https://github.com/JW0310/E-portfolio/releases/download/assets-v1/Animation.mp4" type="video/mp4">
-        Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
-      </video>
-    </div>
-    <div class="dialog-actions">
-      <a href="document/Texte_animation.pdf" download>
-        <span class="fr">Voir le texte</span>
-        <span class="en">View text</span>
-      </a>
-    </div>
-  </dialog>
+<script src="assets/contenu.js"></script>
+<script src="assets/drop.js"></script>
+<script>
+(function(){
+  "use strict";
+  var C = window.CONTENU;
+  if (!C) { console.error("contenu.js introuvable"); return; }
+  var reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function $(s, r){ return (r||document).querySelector(s); }
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function src(p){ return encodeURI(p); }
 
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script>
-    const root = document.documentElement;
-    const languageToggle = document.querySelector('#languageToggle');
-    const filterButtons = document.querySelectorAll('[data-filter]');
-    const projectCards = document.querySelectorAll('.project-card');
-    const dialogButtons = document.querySelectorAll('[data-dialog]');
-    const scrollVideo = document.querySelector('#scrollVideo');
-    const scrollVideoLayer = document.querySelector('#scrollVideoLayer');
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* ---------- Textes de l'accueil ---------- */
+  var P = C.personne;
+  $("#accroche").textContent = P.accroche;
+  $("#presentation").textContent = P.presentation;
+  $("#en-cours").textContent = "Master MSID à l'EMLV, alternance en contrôle de gestion sociale (data et IA) chez ITME";
+  $("#langues").textContent = P.langues;
+  $("#photo").src = src(P.photo);
+  $("#lien-cv-haut").href = src(P.cv);
+  $("#cv-fr").href = src(P.cv);
+  $("#cv-en").href = src(P.cvEn);
+  $("#phrase-contact").textContent = C.contact.phrase;
+  $("#mail").href = "mailto:" + C.contact.email;
+  $("#linkedin").href = C.contact.linkedin;
+  $("#crea-titre").textContent = C.creation.titre;
+  $("#crea-texte").textContent = C.creation.texte;
 
-    const scrollVideoSegments = [
-      { section: '#top', start: 0.00, end: 0.18 },
-      { section: '#profile', start: 0.18, end: 0.32 },
-      { section: '#passions', start: 0.32, end: 0.48 },
-      { section: '#value', start: 0.48, end: 0.58 },
-      { section: '#skills', start: 0.58, end: 0.70 },
-      { section: '#timeline', start: 0.70, end: 0.82 },
-      { section: '#projects', start: 0.82, end: 0.93 },
-      { section: '#contact', start: 0.93, end: 1.00 }
+  /* Lettres du nom, pour l'entrée */
+  document.querySelectorAll("[data-split]").forEach(function(s, li){
+    var t = s.textContent; s.textContent = "";
+    t.split("").forEach(function(ch, i){
+      var l = el("span","lettre"); l.textContent = ch; l.setAttribute("aria-hidden","true");
+      l.style.setProperty("--d", (li*0.12 + i*0.045) + "s");
+      l.style.display = "inline-block";
+      s.appendChild(l);
+    });
+  });
+
+  /* ---------- Marquees ---------- */
+  var outils = [];
+  C.competences.forEach(function(g){ g.outils.forEach(function(o){ outils.push(o); }); });
+  function remplirRail(id, mots){
+    var r = $(id), h = "";
+    for (var k=0;k<2;k++){ h += "<span>" + mots.map(esc).join("<i>✱</i>") + "<i>✱</i></span>"; }
+    r.innerHTML = h;
+  }
+  remplirRail("#rail-1", outils);
+  remplirRail("#rail-2", P.passions.map(function(p){return p.nom;}).concat(["Un film de 48 secondes"]));
+
+  /* ---------- Saison ---------- */
+  var drops = $("#drops");
+  C.parcours.forEach(function(e, i){
+    var li = el("li","drop cut");
+    li.style.setProperty("--d", (i*0.08)+"s");
+    li.innerHTML =
+      '<div class="num"><b>' + String(i+1).padStart(2,"0") + '</b>' + esc(e.quand) + '</div>' +
+      '<div><h3>' + esc(e.quoi) + '</h3><p class="ou">' + esc(e.ou) + '</p></div>' +
+      '<p>' + esc(e.detail) + '</p>';
+    drops.appendChild(li);
+  });
+
+  /* ---------- Collection ---------- */
+  var COLORIS = DROP.COLORIS, MATIERE = DROP.MATIERE;
+
+  var track = $("#track"), coloris = $("#coloris");
+  var panneaux = [];
+  C.projets.forEach(function(p, i){
+    var cw = COLORIS[p.id] || { nom:"Béton", bg:"#D5D8DB", fg:"#000" };
+    var layer = el("div"); layer.style.background = cw.bg; coloris.appendChild(layer);
+
+    var art = el("article","panneau produit");
+    art.style.setProperty("--bg", cw.bg); art.style.setProperty("--fg", cw.fg); art.style.setProperty("--cw", cw.bg);
+    art.setAttribute("aria-labelledby","p-"+p.id); art.tabIndex = 0;
+    art.dataset.nom = cw.modele || cw.nom;
+
+    var visuel = DROP.relief(p.id, cw.modele + ", paire associée au projet " + p.titre, "visuel");
+
+    var lignes = [
+      ["Outils", esc(p.outils.join(", "))],
+      ["Matière", esc(MATIERE[p.id]||"")],
+      ["Performance", esc(p.resultat)],
+      ["Défaut connu", esc(p.limite)]
     ];
+    var dl = lignes.map(function(l, k){
+      var cls = l[0]==="Défaut connu" ? ' class="defaut"' : '';
+      return '<div style="display:contents"' + cls + '><dt class="imp" style="--i:'+(k*2)+'">' + l[0] + '</dt><dd class="imp" style="--i:'+(k*2+1)+'">' + l[1] + '</dd></div>';
+    }).join("");
 
-    let scrollSegmentRanges = [];
-    let scrollFrame = 0;
-    let scrubFrame = 0;
-    let layoutFrame = 0;
-    let targetVideoTime = 0;
-    let frozenVideoTime = 0;
-    let videoMetadataReady = false;
-    let videoScrubbingFrozen = false;
-    let videoPrimed = false;
-
-    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    const dataSaverMode = Boolean(connection && connection.saveData);
-
-    function usesStaticVideo() {
-      return reducedMotionQuery.matches || dataSaverMode;
+    var barres = "";
+    if (p.serie && p.serie.length){
+      var max = Math.max.apply(null, p.serie.map(function(s){return s.v;}));
+      var unite = (p.id==="superstore") ? " k$" : " %";
+      barres = '<div class="barres"><p>Comparatif</p>' + p.serie.map(function(s){
+        return '<div class="barre"><span>' + esc(s.label) + '</span><span class="jauge"><i style="--v:' + (s.v/max).toFixed(3) + '"></i></span><span>' + String(s.v).replace(".",",") + unite + '</span></div>';
+      }).join("") + '</div>';
     }
 
-    function setLanguage(lang) {
-      root.dataset.lang = lang;
-      root.lang = lang;
-      languageToggle.querySelector('span').textContent = lang === 'fr' ? 'EN' : 'FR';
-      languageToggle.setAttribute('aria-label', lang === 'fr' ? 'Passer le site en anglais' : 'Switch the website to French');
-      document.querySelector('.topbar').setAttribute('aria-label', lang === 'fr' ? 'Navigation principale' : 'Main navigation');
-      document.querySelector('.main-nav').setAttribute('aria-label', lang === 'fr' ? 'Sections du portfolio' : 'Portfolio sections');
-      queueLayoutRefresh();
+    var lien = '<a class="btn btn-fiche" href="projet.html?id=' + encodeURIComponent(p.id) + '">Voir la fiche complète</a>' +
+      (p.lien ? ' <a class="btn btn-ligne" href="' + esc(p.lien) + '" target="_blank" rel="noopener">Ouvrir l\'application<span class="sr"> (nouvel onglet)</span></a>' : "");
+
+    art.innerHTML =
+      '<div style="position:relative">' + visuel +
+        '<span class="modele display' + ((cw.modele||cw.nom).length > 20 ? ' long' : '') + '" aria-hidden="true">' + esc(cw.modele||cw.nom) + '</span>' +
+        '<span class="sticker prix stamp">' + esc(p.chiffre.affiche) + '<small>' + esc(p.chiffre.legende) + '</small></span>' +
+      '</div>' +
+      '<div class="fiche">' +
+        '<p class="meta"><span>Sortie : ' + esc(p.date) + '</span><span>' + esc(p.cadre) + '</span><span>Paire : ' + esc(cw.modele||"") + '</span><span>Coloris : ' + esc(cw.nom) + '</span></p>' +
+        '<h3 id="p-' + p.id + '">' + esc(p.titre) + '</h3>' +
+        '<p class="brief">' + esc(p.probleme) + '</p>' +
+        '<div class="etiquette"><div class="tete"><span>Fiche technique</span><span>' + String(i+1).padStart(2,"0") + ' / ' + String(C.projets.length).padStart(2,"0") + '</span></div>' +
+          '<dl>' + dl + '</dl>' +
+          '<p class="imp" style="--i:9;padding:.5rem .7rem;border-top:1px solid #000;font-family:var(--f-texte);font-size:.88rem;line-height:1.4"><b style="font-family:var(--f-etiq)">Fabrication.</b> ' + esc(p.fait) + '</p>' +
+        '</div>' +
+        barres + lien +
+      '</div>';
+    track.appendChild(art);
+    panneaux.push(art);
+  });
+
+  DROP.animer(track);
+
+  /* ---------- À côté ---------- */
+  var LOOKS = [
+    { cw:"#E9E4DA", r:"-4deg", img:"look-sneakers-aj1.jpg", alt:"Paire d'Air Jordan 1 High « Hyper Royal », daim bleu ciel et cuir blanc, sur fond beige" },
+    { cw:"#C9D6E3", r:"5deg", img:"look-tennis.jpg", alt:"Balle de tennis posée sur un disque de fonte de musculation" },
+    { cw:"#D9D2C3", r:"-2deg", img:"look-voyages-split.jpg", alt:"Pavillon rayé rouge, bleu et crème du festival Split ’26, sur une plage au coucher du soleil" }
+  ];
+  var looks = $("#looks");
+  P.passions.forEach(function(ps, i){
+    var L = LOOKS[i] || LOOKS[0];
+    var a = el("article","look");
+    a.innerHTML =
+      '<div class="nb" style="--cw:' + L.cw + '">' +
+        '<img class="paire" src="Image/drop/' + L.img + '" alt="' + esc(L.alt) + '" loading="lazy">' +
+        '<span class="sticker stamp" style="position:absolute;top:1rem;right:1rem;width:5.6rem;font-size:.95rem;--r:' + L.r + '">Look ' + String(i+2).padStart(2,"0") + '</span>' +
+      '</div>' +
+      '<h3>' + esc(ps.nom) + '</h3><p>' + esc(ps.texte) + '</p>';
+    looks.appendChild(a);
+  });
+
+  /* ---------- Typographie française : espaces insécables ---------- */
+  (function(){
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode:function(n){
+      return n.parentElement.closest("script,style,textarea,.marquee") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())){
+      var t = n.nodeValue, u = t.replace(/ ([?!;:%»])/g, "\u00A0$1").replace(/« /g, "«\u00A0").replace(/(\d) (?=\d{3}\b)/g, "$1\u00A0");
+      if (u !== t) n.nodeValue = u;
+    }
+  })();
+
+  /* ---------- Révélations : tampon et coupe ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".cut, .look .stamp").forEach(function(n){ io.observe(n); });
+
+  /* Entrée de l'accueil */
+  var hero = $(".hero");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    hero.classList.add("go");
+    setTimeout(function(){ $("#st-hero").classList.add("is-in"); }, reduit.matches ? 0 : 900);
+  }); });
+
+  /* ---------- Collection : horizontal épinglé ou vertical ---------- */
+  var section = $("#collection"), pin = $(".collection .pin");
+  var mqH = window.matchMedia("(min-width: 901px)");
+  var horizontal = false, dist = 0, actif = -1;
+  var cpt = $("#cpt"), prog = $("#prog"), cptNom = $("#cpt-nom");
+  var calques = coloris.children;
+
+  function activer(i){
+    if (i === actif) return;
+    actif = i;
+    panneaux.forEach(function(p, k){
+      var on = k === i;
+      p.classList.toggle("actif", on);
+      if (on) { var st = p.querySelector(".stamp"); if (st) st.classList.add("is-in"); }
+    });
+    for (var k=0;k<calques.length;k++) calques[k].classList.toggle("on", k === i);
+    if (i >= 0){
+      cpt.textContent = String(i+1).padStart(2,"0") + " / " + String(panneaux.length).padStart(2,"0");
+      cptNom.textContent = panneaux[i].dataset.nom;
+    } else {
+      cpt.textContent = "00 / " + String(panneaux.length).padStart(2,"0");
+      cptNom.textContent = "";
+    }
+  }
+
+  function mesurer(){
+    horizontal = mqH.matches && !reduit.matches;
+    document.documentElement.classList.toggle("horizontal", horizontal);
+    section.classList.toggle("h", horizontal);
+    section.classList.toggle("v", !horizontal);
+    if (horizontal){
+      dist = track.scrollWidth - window.innerWidth;
+      section.style.height = (dist + window.innerHeight) + "px";
+    } else {
+      section.style.height = "";
+      track.style.transform = "";
+      panneaux.forEach(function(p){ p.querySelectorAll(".modele").forEach(function(m){ m.style.transform=""; }); });
+    }
+    tick();
+  }
+
+  /* En vertical, chaque panneau s'active quand il entre à l'écran */
+  var ioP = new IntersectionObserver(function(entries){
+    if (horizontal) return;
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        var p = e.target; p.classList.add("actif");
+        var st = p.querySelector(".stamp"); if (st) st.classList.add("is-in");
+      }
+    });
+  }, { threshold: 0.25 });
+  panneaux.forEach(function(p){ ioP.observe(p); });
+
+  /* ---------- Boucle de défilement ---------- */
+  var lastY = window.scrollY, vitesse = 0, dir = 1;
+  var rails = [ { e:$("#rail-1"), x:0, base:0.6 }, { e:$("#rail-2"), x:0, base:-0.5 } ];
+  var l1 = $(".hero-nom .l1 > span"), l2 = $(".hero-nom .l2 > span"), portrait = $("#portrait");
+
+  function tick(){
+    var y = window.scrollY, vh = window.innerHeight;
+
+    /* Accueil : le nom se coupe en deux au défilement */
+    if (!reduit.matches && y < vh * 1.2){
+      var t = Math.min(1, y / vh);
+      l1.style.transform = "translate3d(" + (-t*18) + "vw,0,0)";
+      l2.style.transform = "translate3d(" + (t*18) + "vw,0,0)";
+      if (window.innerWidth > 820) portrait.style.transform = "translate3d(0," + (t*-6) + "vh,0) rotate(" + (t*-4) + "deg)";
     }
 
-    languageToggle.addEventListener('click', () => {
-      setLanguage(root.dataset.lang === 'en' ? 'fr' : 'en');
-    });
-
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        filterButtons.forEach((item) => item.classList.toggle('active', item === button));
-        projectCards.forEach((card) => {
-          card.hidden = filter !== 'all' && card.dataset.category !== filter;
-        });
-        queueLayoutRefresh();
-      });
-    });
-
-    dialogButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const dialog = document.getElementById(button.dataset.dialog);
-        if (dialog) {
-          if (scrubFrame) {
-            window.cancelAnimationFrame(scrubFrame);
-            scrubFrame = 0;
-          }
-          frozenVideoTime = scrollVideo.currentTime;
-          targetVideoTime = frozenVideoTime;
-          videoScrubbingFrozen = true;
-          dialog.showModal();
-          scrollVideo.currentTime = frozenVideoTime;
+    /* Collection */
+    if (horizontal){
+      var r = section.getBoundingClientRect();
+      var total = section.offsetHeight - vh;
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      track.style.transform = "translate3d(" + (-p*dist) + "px,0,0)";
+      var n = panneaux.length;           /* panneau 0 = ouverture */
+      var pos = p * n;                    /* 0..n sur n+1 panneaux */
+      var i = Math.round(pos) - 1;
+      activer(r.top > vh * 0.5 || r.bottom < vh * 0.5 ? -1 : Math.max(-1, Math.min(n-1, i)));
+      prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      /* le nom du coloris glisse plus vite que le panneau */
+      panneaux.forEach(function(pn, k){
+        var off = (k + 1) - pos;           /* 0 quand centré */
+        if (Math.abs(off) < 1.5){
+          var m = pn.querySelector(".modele");
+          if (m) m.style.transform = "translate3d(" + (off * 22) + "vw,0,0)";
         }
       });
+    }
+  }
+
+  function boucle(){
+    var y = window.scrollY;
+    var dy = y - lastY; lastY = y;
+    if (dy !== 0) dir = dy > 0 ? 1 : -1;
+    vitesse += (Math.min(40, Math.abs(dy)) - vitesse) * 0.12;
+    if (!reduit.matches){
+      rails.forEach(function(rl){
+        var w = rl.e.scrollWidth / 2;
+        rl.x -= (rl.base + vitesse * 0.35 * Math.sign(rl.base)) * dir;
+        if (rl.x <= -w) rl.x += w;
+        if (rl.x > 0) rl.x -= w;
+        rl.e.style.transform = "translate3d(" + rl.x.toFixed(2) + "px,0,0)";
+      });
+    }
+    tick();
+    requestAnimationFrame(boucle);
+  }
+
+  window.addEventListener("resize", mesurer);
+  mqH.addEventListener("change", mesurer);
+  reduit.addEventListener("change", mesurer);
+  window.addEventListener("load", mesurer);
+  mesurer();
+  requestAnimationFrame(boucle);
+
+  /* Navigation clavier dans la collection : le focus entre dans un panneau, on fait défiler jusqu'à lui */
+  track.addEventListener("focusin", function(e){
+    if (!horizontal) return;
+    var pn = e.target.closest(".panneau"); if (!pn) return;
+    var k = Array.prototype.indexOf.call(track.children, pn);
+    var total = section.offsetHeight - window.innerHeight;
+    var cible = section.offsetTop + (k / (track.children.length - 1)) * total;
+    /* après le défilement automatique du navigateur vers l'élément focalisé */
+    requestAnimationFrame(function(){
+      pin.scrollLeft = 0; track.scrollLeft = 0;
+      window.scrollTo({ top: cible, behavior: "instant" });
     });
+  });
+  /* le navigateur fait défiler le conteneur masqué pour montrer l'élément focalisé : on annule */
+  pin.addEventListener("scroll", function(){ if (pin.scrollLeft || pin.scrollTop){ pin.scrollLeft = 0; pin.scrollTop = 0; } });
+})();
+</script>
+<script>/* film : lecture muette quand visible, son au choix */
+(function(){var v=document.getElementById('film'),b=document.getElementById('film-son');if(!v)return;
+var calme=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(calme){v.controls=true;}
+if('IntersectionObserver' in window&&!calme){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting&&!arret){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else v.pause();});},{threshold:.35}).observe(v);}
+var pz=document.getElementById('film-pause'),arret=false;
+pz.addEventListener('click',function(){arret=!arret;if(arret)v.pause();else v.play();pz.setAttribute('aria-pressed',String(arret));pz.textContent=arret?'Reprendre la lecture':'Mettre en pause';});
+b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.volume=1;if(v.paused&&!arret)v.play();}b.setAttribute('aria-pressed',String(!v.muted));b.textContent=v.muted?'Activer le son':'Couper le son';});})();
+</script>
 
-    document.querySelectorAll('[data-close]').forEach((button) => {
-      button.addEventListener('click', () => button.closest('dialog').close());
-    });
-
-    document.querySelectorAll('dialog').forEach((dialog) => {
-      dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        videoScrubbingFrozen = false;
-        queueLayoutRefresh();
-      });
-    });
-
-    const animatedItems = document.querySelectorAll(
-      '.hero-copy, .command-panel, .section-heading, .text-panel, .focus-list article, .passion-card, .value-card, .experience-card, .skills-column, .language-panel, .journey-origin, .journey-step, .project-card, .contact-grid a, .contact-form'
-    );
-
-    if ('IntersectionObserver' in window && !reducedMotionQuery.matches) {
-      animatedItems.forEach((item, index) => {
-        item.classList.add('scroll-reveal');
-        item.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 70}ms`);
-      });
-
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-visible', entry.isIntersecting);
-        });
-      }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-
-      animatedItems.forEach((item) => revealObserver.observe(item));
-    }
-
-    function clamp(value, min, max) {
-      return Math.min(Math.max(value, min), max);
-    }
-
-    function rebuildScrollSegments() {
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const viewportLead = Math.min(window.innerHeight * 0.3, 240);
-
-      scrollSegmentRanges = scrollVideoSegments.map((segment, index) => {
-        const element = document.querySelector(segment.section);
-        const documentTop = element ? element.getBoundingClientRect().top + window.scrollY : 0;
-        const scrollStart = index === 0 ? 0 : clamp(documentTop - viewportLead, 0, maxScroll);
-
-        return { ...segment, scrollStart };
-      });
-
-      scrollSegmentRanges.forEach((segment, index) => {
-        const nextSegment = scrollSegmentRanges[index + 1];
-        segment.scrollEnd = nextSegment ? Math.max(segment.scrollStart + 1, nextSegment.scrollStart) : maxScroll;
-      });
-    }
-
-    function getMappedVideoProgress(scrollPosition) {
-      if (!scrollSegmentRanges.length) rebuildScrollSegments();
-
-      const activeSegment = [...scrollSegmentRanges]
-        .reverse()
-        .find((segment) => scrollPosition >= segment.scrollStart) || scrollSegmentRanges[0];
-      const scrollRange = Math.max(1, activeSegment.scrollEnd - activeSegment.scrollStart);
-      const localProgress = clamp((scrollPosition - activeSegment.scrollStart) / scrollRange, 0, 1);
-
-      return activeSegment.start + localProgress * (activeSegment.end - activeSegment.start);
-    }
-
-    function animateVideoScrub() {
-      scrubFrame = 0;
-      if (!videoMetadataReady || videoScrubbingFrozen || usesStaticVideo()) return;
-
-      const delta = targetVideoTime - scrollVideo.currentTime;
-      if (Math.abs(delta) < 0.012) {
-        scrollVideo.currentTime = targetVideoTime;
-        return;
-      }
-
-      scrollVideo.currentTime += delta * 0.28;
-      scrubFrame = window.requestAnimationFrame(animateVideoScrub);
-    }
-
-    function updateScrollState() {
-      scrollFrame = 0;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const globalProgress = maxScroll > 0 ? clamp(window.scrollY / maxScroll, 0, 1) : 0;
-      root.style.setProperty('--scroll-progress', globalProgress.toFixed(4));
-
-      if (!videoMetadataReady || videoScrubbingFrozen || usesStaticVideo()) return;
-
-      const mappedProgress = getMappedVideoProgress(window.scrollY);
-      targetVideoTime = clamp(mappedProgress * scrollVideo.duration, 0, Math.max(0, scrollVideo.duration - 0.02));
-
-      if (!scrubFrame) {
-        scrubFrame = window.requestAnimationFrame(animateVideoScrub);
-      }
-    }
-
-    function queueScrollUpdate() {
-      if (!scrollFrame) {
-        scrollFrame = window.requestAnimationFrame(updateScrollState);
-      }
-    }
-
-    function queueLayoutRefresh() {
-      if (layoutFrame) window.cancelAnimationFrame(layoutFrame);
-      layoutFrame = window.requestAnimationFrame(() => {
-        layoutFrame = 0;
-        rebuildScrollSegments();
-        queueScrollUpdate();
-      });
-    }
-
-    function alignInitialHash() {
-      if (!window.location.hash) return;
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-      if (!target) return;
-
-      const previousScrollBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = 'auto';
-      target.scrollIntoView({ block: 'start' });
-      root.style.scrollBehavior = previousScrollBehavior;
-      queueLayoutRefresh();
-    }
-
-    function initializeScrollVideo() {
-      if (videoMetadataReady) return;
-      scrollVideo.pause();
-      videoMetadataReady = true;
-      root.classList.toggle('scroll-video-static', usesStaticVideo());
-      queueLayoutRefresh();
-    }
-
-    function removeVideoPrimeListeners() {
-      document.removeEventListener('touchstart', primeScrollVideo);
-      document.removeEventListener('pointerdown', primeScrollVideo);
-    }
-
-    function primeScrollVideo() {
-      if (videoPrimed || usesStaticVideo() || !videoMetadataReady) return;
-      videoPrimed = true;
-      const requestedTime = targetVideoTime;
-      const playRequest = scrollVideo.play();
-
-      if (playRequest && typeof playRequest.then === 'function') {
-        playRequest
-          .then(() => {
-            scrollVideo.pause();
-            scrollVideo.currentTime = requestedTime;
-            queueScrollUpdate();
-            removeVideoPrimeListeners();
-          })
-          .catch(() => {
-            videoPrimed = false;
-          });
-      } else {
-        scrollVideo.pause();
-        scrollVideo.currentTime = requestedTime;
-        removeVideoPrimeListeners();
-      }
-    }
-
-    scrollVideo.addEventListener('loadedmetadata', initializeScrollVideo);
-    scrollVideo.load();
-    if (scrollVideo.readyState >= 1) initializeScrollVideo();
-
-    scrollVideo.addEventListener('error', () => {
-      scrollVideoLayer.classList.add('has-error');
-    });
-
-    function handleReducedMotionChange() {
-      root.classList.toggle('scroll-video-static', usesStaticVideo());
-      if (scrubFrame) {
-        window.cancelAnimationFrame(scrubFrame);
-        scrubFrame = 0;
-      }
-      queueLayoutRefresh();
-    }
-
-    if (typeof reducedMotionQuery.addEventListener === 'function') {
-      reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
-    } else {
-      reducedMotionQuery.addListener(handleReducedMotionChange);
-    }
-
-    window.addEventListener('scroll', queueScrollUpdate, { passive: true });
-    document.addEventListener('touchmove', queueScrollUpdate, { passive: true });
-    document.addEventListener('touchstart', primeScrollVideo, { passive: true });
-    document.addEventListener('pointerdown', primeScrollVideo, { passive: true });
-    window.addEventListener('resize', queueLayoutRefresh, { passive: true });
-    window.addEventListener('hashchange', queueLayoutRefresh);
-    window.addEventListener('load', () => {
-      alignInitialHash();
-      queueLayoutRefresh();
-    });
-    window.addEventListener('pageshow', queueLayoutRefresh);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('scroll', queueScrollUpdate, { passive: true });
-      window.visualViewport.addEventListener('resize', queueLayoutRefresh, { passive: true });
-    }
-
-    if ('ResizeObserver' in window) {
-      const layoutObserver = new ResizeObserver(queueLayoutRefresh);
-      layoutObserver.observe(document.querySelector('.page-shell'));
-    }
-
-    setLanguage('fr');
-    root.classList.toggle('scroll-video-static', usesStaticVideo());
-    queueLayoutRefresh();
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-  </script>
 </body>
 </html>

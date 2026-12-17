@@ -1,6 +1,6 @@
 # Audit de la maquette « Le drop »
 
-Fichier audité : `Refonte/maquettes/2-drop.html` (avec `contenu.js`), le 11/12/2026.
+Fichier audité : `Refonte/maquettes/2-drop.html` (avec `contenu.js`), le 11/12/2026. Depuis le 17/12/2026, la page est à la racine : `index.html`, `projet.html` et `assets/` (`contenu.js`, `drop.css`, `drop.js`, `polices/`).
 Contrôles faits dans le navigateur à 1440, 768, 700 et 375 px de large, plus une relecture complète du code.
 
 ## Corrigé pendant l'audit
@@ -68,7 +68,7 @@ Vérifié sans erreur : liens du menu, CV FR et EN (fichiers présents), film (p
 
 - **Relief** : chaque paire est détourée en local (framework Vision du Mac, aucune image envoyée en ligne) dans `Image/drop/detoure/*.webp`. La photo d'origine reste dans un cadre, avec la silhouette creusée par un masque CSS ; le détourage se pose dessus, s'avance en profondeur et déborde du cadre, puis bascule en suivant la souris. Mouvement réduit : la paire reste sortie, sans animation. Écran tactile : pas de bascule.
 - **Pages projet** : `projet.html?id=…` (une seule page, remplie depuis `contenu.js`, bloc `details`). Contexte, démarche, chiffres clés, résultats, défauts connus, visuels, paire précédente et suivante. Tous les chiffres viennent des fiches sourcées de l'ancienne refonte (`Refonte/contenu/projets.md`, commit 8bc1b12).
-- **Socle partagé** : `drop-commun.css` et `drop-commun.js` (polices, stickers, étiquette, coloris, relief), utilisés par `2-drop.html` et `projet.html`.
+- **Socle partagé** : `assets/drop.css` et `assets/drop.js` (polices, stickers, étiquette, coloris, relief), utilisés par `index.html` et `projet.html`.
 - **Visuels ajoutés** : `Image/projets/` (captures Bitcoin, insertion, NBA, comparateur de villes, recompressées).
 - **À faire** : captures pour les projets clubs, Superstore, Steam et deep learning (aucune n'existe encore, voir la liste de l'ancienne fiche).
 
