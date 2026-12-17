@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Justin Walme | Data Science Portfolio</title>
+  <meta name="description" content="E-portfolio data de Justin Walme, etudiant en science des donnees et consultant Power BI en alternance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar" aria-label="Navigation principale">
+      <a class="brand-lockup" href="#top" aria-label="Retour a l'accueil">
+        <img class="brand-mark" src="Image/moi.jpeg" alt="Photo de Justin Walme">
+        <span>
+          <strong>Justin Walme</strong>
+          <small>Data cockpit</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Sections">
+        <a href="#profile">Profil</a>
+        <a href="#skills">Stack</a>
+        <a href="#timeline">Parcours</a>
+        <a href="#projects">Projets</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="toolbar">
+        <button class="icon-button" type="button" id="languageToggle" aria-label="Changer la langue" title="Langue">
+          <i data-lucide="languages"></i>
+          <span>EN</span>
+        </button>
+        <a class="icon-button" href="document/CV_Justin_WALME.pdf" download aria-label="Telecharger le CV" title="CV">
+          <i data-lucide="file-down"></i>
+          <span>CV</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-showcase" aria-hidden="true">
+          <img src="Image/DataCenter.jpg" alt="">
+          <div class="hero-reflection"></div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot"></span>
+              <span class="fr">En recherche d'une alternance en Data, Business Intelligence ou Systemes d'Information</span>
+              <span class="en">Looking for an apprenticeship in Data, Business Intelligence or Information Systems</span>
+            </p>
+            <h1 id="hero-title">
+              <span class="fr">Transformer les donnees en decisions lisibles, utiles et actionnables.</span>
+              <span class="en">Turning data into readable, useful and actionable decisions.</span>
+            </h1>
+            <p class="hero-lede">
+              <span class="fr">Je concois des tableaux de bord Power BI, structure les donnees et cree des indicateurs pour aider les equipes metier a piloter leur activite.</span>
+              <span class="en">I design Power BI dashboards, structure data and build indicators to help business teams monitor their activity.</span>
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#projects">
+                <i data-lucide="bar-chart-3"></i>
+                <span class="fr">Explorer les projets</span>
+                <span class="en">Explore projects</span>
+              </a>
+              <a class="secondary-action" href="mailto:walmejustin@gmail.com">
+                <i data-lucide="send"></i>
+                <span class="fr">Me contacter pour une alternance</span>
+                <span class="en">Contact me for an apprenticeship</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="command-panel" aria-label="Indicateurs de profil">
+            <div class="panel-header">
+              <span class="fr">INDICATEURS_PROFIL</span>
+              <span class="en">PROFILE_METRICS</span>
+              <strong>
+                <span class="fr">Vue active</span>
+                <span class="en">Live view</span>
+              </strong>
+            </div>
+            <div class="metric-grid">
+              <div class="metric">
+                <span class="fr">Projets</span>
+                <span class="en">Projects</span>
+                <strong>06</strong>
+                <small>Power BI / Web / Communication</small>
+              </div>
+              <div class="metric">
+                <span class="fr">Alternance</span>
+                <span class="en">Apprenticeship</span>
+                <strong>OPEN</strong>
+                <small>
+                  <span class="fr">Recherche active</span>
+                  <span class="en">Active search</span>
+                </small>
+              </div>
+              <div class="metric">
+                <span class="fr">Competences techniques</span>
+                <span class="en">Technical skills</span>
+                <strong>10+</strong>
+                <small>Power BI, SQL, Python, R</small>
+              </div>
+              <div class="metric">
+                <span class="fr">Langues</span>
+                <span class="en">Languages</span>
+                <strong>FR/EN</strong>
+                <small>
+                  <span class="fr">Portfolio bilingue</span>
+                  <span class="en">Bilingual portfolio</span>
+                </small>
+              </div>
+            </div>
+            <div class="signal-strip" aria-hidden="true">
+              <span style="--value: 72%"></span>
+              <span style="--value: 88%"></span>
+              <span style="--value: 54%"></span>
+              <span style="--value: 96%"></span>
+              <span style="--value: 64%"></span>
+              <span style="--value: 80%"></span>
+              <span style="--value: 43%"></span>
+              <span style="--value: 91%"></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-band" id="profile" aria-labelledby="profile-title">
+        <div class="section-heading">
+          <p class="section-kicker">01 / PROFILE</p>
+          <h2 id="profile-title">
+            <span class="fr">Un profil oriente exploitation, qualite et visualisation des donnees.</span>
+            <span class="en">A profile focused on data processing, quality and visualization.</span>
+          </h2>
+        </div>
+        <div class="profile-layout">
+          <div class="text-panel">
+            <p class="fr">Je suis Justin Walme, etudiant en troisieme annee de BUT Science des Donnees. Mon parcours combine formation statistique, projets appliques et experience en entreprise autour de la Business Intelligence. Chez IMMO Mousquetaires, je participe au developpement de dashboards Power BI, a l'automatisation de flux ETL avec Power Query, a la modelisation des donnees et a la creation de KPI en DAX.</p>
+            <p class="fr">Je suis egalement admissible au Master Management des Systemes d'Information et des Data a l'EMLV, une poursuite d'etudes qui correspond a mon envie de croiser vision metier, pilotage SI et exploitation avancee de la donnee.</p>
+            <p class="fr">Dans cette continuite, je suis actuellement en recherche d'une alternance pour poursuivre mon developpement sur des missions de BI, de preparation de donnees, de reporting et de pilotage par la donnee.</p>
+            <p class="fr">Mon projet professionnel est d'evoluer vers des fonctions liees au pilotage des systemes d'information et de la donnee : consultant BI, analyste SI ou chef de projet data. J'aime relier la technique a la decision : nettoyer, structurer, mesurer, visualiser, puis expliquer.</p>
+            <p class="en">I am Justin Walme, a third-year Data Science student. My background combines statistical training, applied projects and professional experience in Business Intelligence. At IMMO Mousquetaires, I contribute to Power BI dashboards, ETL automation with Power Query, data modeling and DAX KPI creation.</p>
+            <p class="en">I have also been admitted to the Master's program in Management of Information Systems and Data at EMLV, a path aligned with my goal of combining business vision, information systems management and advanced data use.</p>
+            <p class="en">In that continuity, I am currently looking for an apprenticeship to keep developing through BI, data preparation, reporting and data-driven management missions.</p>
+            <p class="en">My professional goal is to move toward roles connected to information systems and data management: BI consultant, IS analyst or data project manager. I enjoy connecting technical work to decision-making: cleaning, structuring, measuring, visualizing and explaining.</p>
+          </div>
+          <div class="focus-list" aria-label="Domaines de specialisation">
+            <article>
+              <i data-lucide="database"></i>
+              <h3>Data management</h3>
+              <p>ETL, controle qualite, structure de donnees, preparation analytique.</p>
+            </article>
+            <article>
+              <i data-lucide="pie-chart"></i>
+              <h3>Business intelligence</h3>
+              <p>Power BI, Power Query, DAX, modelisation, preparation des donnees, reporting et experience utilisateur.</p>
+            </article>
+            <article>
+              <i data-lucide="code-2"></i>
+              <h3>Analytics coding</h3>
+              <p>Python, SQL, R, DAX et langage M, avec une utilisation forte en complement de la BI notamment sur la preparation des donnees lourdes.</p>
+            </article>
+            <article>
+              <i data-lucide="presentation"></i>
+              <h3>Communication metier</h3>
+              <p>Restitution orale, redaction de rapports et accompagnement des utilisateurs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-band value-band" id="value" aria-labelledby="value-title">
+        <div class="section-heading">
+          <p class="section-kicker">02 / VALUE</p>
+          <h2 id="value-title">
+            <span class="fr">Ce que je peux apporter</span>
+            <span class="en">What I can bring</span>
+          </h2>
+        </div>
+        <div class="value-layout">
+          <div class="value-grid">
+            <article class="value-card">
+              <i data-lucide="layout-dashboard"></i>
+              <p class="fr">Creer des tableaux de bord Power BI lisibles et utiles aux metiers.</p>
+              <p class="en">Create clear and useful Power BI dashboards for business teams.</p>
+            </article>
+            <article class="value-card">
+              <i data-lucide="database-zap"></i>
+              <p class="fr">Nettoyer, structurer et fiabiliser les donnees.</p>
+              <p class="en">Clean, structure and improve data reliability.</p>
+            </article>
+            <article class="value-card">
+              <i data-lucide="sigma"></i>
+              <p class="fr">Construire des indicateurs DAX coherents.</p>
+              <p class="en">Build consistent DAX indicators.</p>
+            </article>
+            <article class="value-card">
+              <i data-lucide="workflow"></i>
+              <p class="fr">Automatiser des traitements avec Power Query.</p>
+              <p class="en">Automate data preparation with Power Query.</p>
+            </article>
+            <article class="value-card">
+              <i data-lucide="messages-square"></i>
+              <p class="fr">Traduire un besoin metier en reporting exploitable.</p>
+              <p class="en">Turn business needs into usable reporting.</p>
+            </article>
+          </div>
+
+          <aside class="experience-card">
+            <p class="section-kicker">BUSINESS_INTELLIGENCE</p>
+            <h3>
+              <span class="fr">Experience BI en entreprise - IMMO Mousquetaires</span>
+              <span class="en">Business Intelligence experience - IMMO Mousquetaires</span>
+            </h3>
+            <ul class="experience-list">
+              <li>
+                <span class="fr">Developpement de tableaux de bord Power BI.</span>
+                <span class="en">Power BI dashboard development.</span>
+              </li>
+              <li>
+                <span class="fr">Modelisation de donnees et structuration de rapports.</span>
+                <span class="en">Data modeling and report structuring.</span>
+              </li>
+              <li>
+                <span class="fr">Creation de mesures et indicateurs en DAX.</span>
+                <span class="en">Creation of DAX measures and indicators.</span>
+              </li>
+              <li>
+                <span class="fr">Automatisation de flux avec Power Query.</span>
+                <span class="en">Flow automation with Power Query.</span>
+              </li>
+              <li>
+                <span class="fr">Collaboration avec les equipes metier.</span>
+                <span class="en">Collaboration with business teams.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-band alt-band" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <p class="section-kicker">03 / TECH STACK</p>
+          <h2 id="skills-title">
+            <span class="fr">Competences structurees comme un tableau de bord.</span>
+            <span class="en">Skills structured like a dashboard.</span>
+          </h2>
+        </div>
+
+        <div class="skills-dashboard">
+          <div class="skills-column">
+            <h3>Data & BI</h3>
+            <div class="skill-row" style="--score: 90%">
+              <span>Power BI / Power Query / DAX</span>
+              <strong>90</strong>
+            </div>
+            <div class="skill-row" style="--score: 85%">
+              <span>Excel</span>
+              <strong>85</strong>
+            </div>
+            <div class="skill-row" style="--score: 78%">
+              <span>Python data stack</span>
+              <strong>78</strong>
+            </div>
+            <div class="skill-row" style="--score: 75%">
+              <span>SQL / R</span>
+              <strong>75</strong>
+            </div>
+            <div class="skill-row" style="--score: 70%">
+              <span>Dataiku / MyReport</span>
+              <strong>70</strong>
+            </div>
+          </div>
+
+          <div class="skills-column">
+            <h3>Analysis</h3>
+            <div class="skill-row" style="--score: 90%">
+              <span>Reporting BI</span>
+              <strong>90</strong>
+            </div>
+            <div class="skill-row" style="--score: 88%">
+              <span>Nettoyage des donnees</span>
+              <strong>88</strong>
+            </div>
+            <div class="skill-row" style="--score: 85%">
+              <span>Qualite des donnees</span>
+              <strong>85</strong>
+            </div>
+            <div class="skill-row" style="--score: 85%">
+              <span>Reporting</span>
+              <strong>85</strong>
+            </div>
+            <div class="skill-row" style="--score: 65%">
+              <span>Gestion de projet</span>
+              <strong>65</strong>
+            </div>
+          </div>
+
+          <div class="language-panel">
+            <h3>Languages</h3>
+            <div class="language-grid">
+              <span><strong>FR</strong> Native</span>
+              <span><strong>EN</strong> B1</span>
+              <span><strong>ES</strong> A2</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-band" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-heading">
+          <p class="section-kicker">04 / DATA PIPELINE</p>
+          <h2 id="timeline-title">
+            <span class="fr">Un parcours construit comme une montee en competence progressive.</span>
+            <span class="en">A path built as a progressive skills pipeline.</span>
+          </h2>
+        </div>
+
+        <div class="pipeline">
+          <article class="pipeline-step">
+            <span class="step-index">01</span>
+            <div>
+              <h3>Baccalaureat scientifique</h3>
+              <p class="fr">Bases solides en mathematiques, logique et raisonnement statistique.</p>
+              <p class="en">Strong foundations in mathematics, logic and statistical reasoning.</p>
+            </div>
+          </article>
+          <article class="pipeline-step">
+            <span class="step-index">02</span>
+            <div>
+              <h3>BUT Science des Donnees</h3>
+              <p>IUT Paris Rives de Seine - 2023 a aujourd'hui</p>
+              <p class="fr">ETL, modelisation, visualisation, Python, R, SQL et projets appliques.</p>
+              <p class="en">ETL, modeling, visualization, Python, R, SQL and applied projects.</p>
+            </div>
+          </article>
+          <article class="pipeline-step">
+            <span class="step-index">03</span>
+            <div>
+              <h3>Alternance - Consultant Power BI</h3>
+              <p>IMMO Mousquetaires - 10/2024 a 09/2026</p>
+              <p class="fr">Developpement de dashboards Power BI, schemas en etoile, flux ETL Power Query, mesures DAX et collaboration avec les equipes metier.</p>
+              <p class="en">Power BI dashboards, star schemas, Power Query ETL flows, DAX measures and collaboration with business teams.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-band alt-band" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="section-kicker">05 / PROJECTS</p>
+            <h2 id="projects-title">
+              <span class="fr">Preuves concretes, livrables et methodes.</span>
+              <span class="en">Concrete proof, deliverables and methods.</span>
+            </h2>
+          </div>
+          <div class="filter-tabs" role="list" aria-label="Filtres projet">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="data">Data</button>
+            <button type="button" data-filter="web">Web</button>
+            <button type="button" data-filter="communication">Com</button>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card" data-category="data">
+            <img src="Image/nba_dashboard1.JPG" alt="Apercu du tableau de bord NBA Power BI">
+            <div class="project-body">
+              <div class="project-meta-line">
+                <span>Power BI</span>
+                <span>ETL</span>
+                <span>DAX</span>
+              </div>
+              <h3>Analyse NBA avec Power BI</h3>
+              <p class="fr">Dashboard Power BI complet integrant nettoyage, modelisation, mesures DAX et analyse comparative des equipes et joueurs NBA.</p>
+              <p class="en">Complete Power BI dashboard including data cleaning, modeling, DAX measures and comparative analysis of NBA teams and players.</p>
+              <button type="button" class="project-link" data-dialog="nbaDialog">
+                <span class="fr">Voir le detail</span>
+                <span class="en">View details</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="data">
+            <img src="Image/SNCF-p1.jpeg" alt="Apercu du tableau de bord SNCF">
+            <div class="project-body">
+              <div class="project-meta-line">
+                <span>Power BI</span>
+                <span>Excel</span>
+                <span>ETL</span>
+              </div>
+              <h3>Etude SNCF - incidents materiel roulant</h3>
+              <p class="fr">Tableau de bord Power BI sur les incidents materiels SNCF : nettoyage des donnees, suivi des temps de resolution, analyse des defaillances et construction d'indicateurs de pilotage.</p>
+              <p class="en">Power BI dashboard on SNCF equipment incidents: data cleaning, resolution time monitoring, failure analysis and management indicators.</p>
+              <button type="button" class="project-link" data-dialog="sncfDialog">
+                <span class="fr">Voir le detail</span>
+                <span class="en">View details</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="data">
+            <img src="Image/Inser pro page 1.png" alt="Page de garde du rapport Power BI sur l'insertion professionnelle">
+            <div class="project-body">
+              <div class="project-meta-line">
+                <span>Power BI</span>
+                <span>DAX</span>
+                <span>Data Viz</span>
+              </div>
+              <h3>Insertion professionnelle des diplomes</h3>
+              <p class="fr">Tableau de bord interactif sur l'insertion des diplomes : taux d'emploi, secteurs, remunerations, poursuite d'etudes et indicateurs de decision.</p>
+              <p class="en">Interactive dashboard on graduate employment: employment rates, sectors, salaries, further studies and decision-making indicators.</p>
+              <button type="button" class="project-link" data-dialog="insertionDialog">
+                <span class="fr">Voir le detail</span>
+                <span class="en">View details</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="data">
+            <img src="Image/BTC page 1.png" alt="Page de garde du rapport Power BI sur le Bitcoin">
+            <div class="project-body">
+              <div class="project-meta-line">
+                <span>Power BI</span>
+                <span>Finance</span>
+                <span>DAX</span>
+              </div>
+              <h3>Analyse du marche du Bitcoin</h3>
+              <p class="fr">Rapport Power BI sur l'evolution du Bitcoin : tendances historiques, variations, volatilite et indicateurs financiers interactifs.</p>
+              <p class="en">Power BI report on Bitcoin evolution: historical trends, variations, volatility and interactive financial indicators.</p>
+              <button type="button" class="project-link" data-dialog="bitcoinDialog">
+                <span class="fr">Voir le detail</span>
+                <span class="en">View details</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <img src="Image/architecture.JPG" alt="Architecture du site e-portfolio">
+            <div class="project-body">
+              <div class="project-meta-line">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>UX</span>
+              </div>
+              <h3>Creation de l'e-portfolio</h3>
+              <p class="fr">Conception d'un portfolio numerique responsive : structure de page, ergonomie, accessibilite, identite visuelle et mise en valeur des projets.</p>
+              <p class="en">Design of a responsive digital portfolio: page structure, usability, accessibility, visual identity and project presentation.</p>
+              <button type="button" class="project-link" data-dialog="portfolioDialog">
+                <span class="fr">Voir le detail</span>
+                <span class="en">View details</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="communication">
+            <img src="Image/animation_poster.png" alt="Affiche du projet d'animation sur l'apprentissage des langues">
+            <div class="project-body">
+              <div class="project-meta-line">
+                <span>Storyboard</span>
+                <span>Research</span>
+                <span>Video</span>
+              </div>
+              <h3>Animation - Apprendre une langue</h3>
+              <p class="fr">Projet de communication combinant recherche, storyboard et montage pour deconstruire un stereotype sur l'apprentissage des langues.</p>
+              <p class="en">Communication project combining research, storyboard and editing to challenge a stereotype about language learning.</p>
+              <button type="button" class="project-link" data-dialog="animationDialog">
+                <span class="fr">Voir le detail</span>
+                <span class="en">View details</span>
+                <i data-lucide="arrow-up-right"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="content-band contact-band" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="section-kicker">06 / CONTACT</p>
+          <h2 id="contact-title">
+            <span class="fr">Disponible pour echanger autour d'une opportunite en Data, BI ou Systemes d'Information.</span>
+            <span class="en">Available to discuss an opportunity in Data, BI or Information Systems.</span>
+          </h2>
+        </div>
+        <div class="contact-grid">
+          <a href="mailto:walmejustin@gmail.com">
+            <i data-lucide="mail"></i>
+            <span>walmejustin@gmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/justin-walme-4ab0a62b7" target="_blank" rel="noreferrer">
+            <i data-lucide="linkedin"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="document/CV_Justin_WALME.pdf" download>
+            <i data-lucide="file-text"></i>
+            <span class="fr">CV francais</span>
+            <span class="en">French resume</span>
+          </a>
+          <a href="document/CV_Justin_WALME_Anglais.pdf" download>
+            <i data-lucide="file-text"></i>
+            <span class="fr">CV anglais</span>
+            <span class="en">English resume</span>
+          </a>
+        </div>
+
+        <form method="post" data-netlify="true" name="portfolio-contact-data" class="contact-form">
+          <input type="hidden" name="form-name" value="portfolio-contact-data">
+          <p class="hidden-field">
+            <label>Ne pas remplir : <input name="bot-field"></label>
+          </p>
+          <div class="form-intro">
+            <span class="section-kicker">MESSAGE_INPUT</span>
+            <h3>
+              <span class="fr">Proposer un echange</span>
+              <span class="en">Suggest a conversation</span>
+            </h3>
+          </div>
+          <div class="form-grid">
+            <label>
+              <span class="fr">Nom</span>
+              <span class="en">Name</span>
+              <input type="text" name="nom" autocomplete="name" required>
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" autocomplete="email">
+            </label>
+          </div>
+          <label>
+            <span class="fr">Message</span>
+            <span class="en">Message</span>
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button class="primary-action" type="submit">
+            <i data-lucide="send"></i>
+            <span class="fr">Me contacter pour une alternance</span>
+            <span class="en">Contact me for an apprenticeship</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Justin Walme - Data Science Portfolio</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+
+  <dialog class="project-dialog" id="nbaDialog">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
+    <h2>Analyse NBA avec Power BI</h2>
+    <p class="fr">Dashboard Power BI complet integrant nettoyage, modelisation, mesures DAX et analyse comparative des equipes et joueurs NBA.</p>
+    <p class="en">Complete Power BI dashboard including data cleaning, modeling, DAX measures and comparative analysis of NBA teams and players.</p>
+    <div class="dialog-video">
+      <video controls preload="metadata" poster="Image/nba_dashboard1.JPG" playsinline>
+        <source src="https://github.com/JW0310/E-portfolio/releases/download/assets-v2/Demo.PBI.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture video HTML5.
+      </video>
+    </div>
+    <div class="dialog-actions">
+      <a href="document/Rapport_SAE_SID.pbix" download>
+        <span class="fr">Telecharger le fichier</span>
+        <span class="en">Download file</span>
+      </a>
+      <a href="document/Rapport SAE SID.pdf" download>
+        <span class="fr">Voir le rapport</span>
+        <span class="en">View report</span>
+      </a>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="portfolioDialog">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
+    <h2>Creation de l'e-portfolio</h2>
+    <p class="fr">Conception d'un portfolio numerique responsive : structure de page, ergonomie, accessibilite, identite visuelle et mise en valeur des projets.</p>
+    <p class="en">Design of a responsive digital portfolio: page structure, usability, accessibility, visual identity and project presentation.</p>
+    <div class="dialog-image-row">
+      <img src="Image/architecture.JPG" alt="Architecture du site">
+      <img src="Image/code.JPG" alt="Capture de code">
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="sncfDialog">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
+    <h2>Etude SNCF - incidents et defauts du materiel roulant</h2>
+    <p class="fr">Tableau de bord Power BI sur les incidents materiels SNCF : nettoyage des donnees, suivi des temps de resolution, analyse des defaillances et construction d'indicateurs de pilotage.</p>
+    <p class="en">Power BI dashboard on SNCF equipment incidents: data cleaning, resolution time monitoring, failure analysis and management indicators.</p>
+    <div class="dialog-image-row report-gallery">
+      <img src="Image/SNCF-p1.jpeg" alt="Page 1 du tableau de bord SNCF">
+      <img src="Image/SNCF-p2.jpeg" alt="Page 2 du tableau de bord SNCF">
+      <img src="Image/SNCF-p3.jpeg" alt="Page 3 du tableau de bord SNCF">
+    </div>
+    <div class="dialog-actions">
+      <a href="#contact">
+        <span class="fr">Proposer un echange</span>
+        <span class="en">Suggest a conversation</span>
+      </a>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="insertionDialog">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
+    <h2>Analyse de l'insertion professionnelle des diplomes</h2>
+    <p class="fr">Projet de Data Visualisation visant a transformer un jeu de donnees complexe en outil d'aide a la decision. Le rapport permet d'analyser les taux d'insertion, les secteurs professionnels, les remunerations, la poursuite d'etudes et differents profils de diplomes.</p>
+    <p class="en">Data Visualization project turning a complex dataset into a decision-support tool. The report analyzes employment rates, professional sectors, salaries, further studies and different graduate profiles.</p>
+    <div class="dialog-image-row report-gallery">
+      <img src="Image/Inser pro page 1.png" alt="Page 1 du rapport insertion professionnelle">
+      <img src="Image/Inser pro page 2.png" alt="Page 2 du rapport insertion professionnelle">
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="bitcoinDialog">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
+    <h2>Analyse du marche du Bitcoin</h2>
+    <p class="fr">Rapport interactif sur l'evolution du Bitcoin a partir de donnees financieres historiques. Le dashboard met en evidence les tendances, les periodes de croissance ou de correction, la volatilite et les principaux indicateurs financiers.</p>
+    <p class="en">Interactive report on Bitcoin evolution based on historical financial data. The dashboard highlights trends, growth and correction periods, volatility and key financial indicators.</p>
+    <div class="dialog-image-row report-gallery">
+      <img src="Image/BTC page 1.png" alt="Page 1 du rapport Bitcoin">
+      <img src="Image/BTC page 2.png" alt="Page 2 du rapport Bitcoin">
+      <img src="Image/BTC page 3.png" alt="Page 3 du rapport Bitcoin">
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="animationDialog">
+    <button class="dialog-close" type="button" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
+    <h2>Animation - Faut-il etre jeune pour apprendre une langue ?</h2>
+    <p class="fr">Projet de communication combinant recherche, storyboard et montage pour deconstruire un stereotype sur l'apprentissage des langues.</p>
+    <p class="en">Communication project combining research, storyboard and editing to challenge a stereotype about language learning.</p>
+    <div class="dialog-video">
+      <video controls preload="metadata" poster="Image/animation_poster.png" playsinline>
+        <source src="https://github.com/JW0310/E-portfolio/releases/download/assets-v1/Animation.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture video HTML5.
+      </video>
+    </div>
+    <div class="dialog-actions">
+      <a href="document/Texte_animation.pdf" download>
+        <span class="fr">Voir le texte</span>
+        <span class="en">View text</span>
+      </a>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    const root = document.documentElement;
+    const languageToggle = document.querySelector('#languageToggle');
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const projectCards = document.querySelectorAll('.project-card');
+    const dialogButtons = document.querySelectorAll('[data-dialog]');
+
+    function setLanguage(lang) {
+      root.dataset.lang = lang;
+      root.lang = lang;
+      languageToggle.querySelector('span').textContent = lang === 'fr' ? 'EN' : 'FR';
+    }
+
+    languageToggle.addEventListener('click', () => {
+      setLanguage(root.dataset.lang === 'en' ? 'fr' : 'en');
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+        projectCards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    dialogButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const dialog = document.getElementById(button.dataset.dialog);
+        if (dialog) dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll('[data-close]').forEach((button) => {
+      button.addEventListener('click', () => button.closest('dialog').close());
+    });
+
+    document.querySelectorAll('dialog').forEach((dialog) => {
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+
+    const animatedItems = document.querySelectorAll(
+      '.hero-copy, .command-panel, .content-band, .focus-list article, .value-card, .experience-card, .skills-column, .language-panel, .pipeline-step, .project-card, .contact-grid a, .contact-form'
+    );
+    animatedItems.forEach((item, index) => {
+      item.classList.add('scroll-reveal');
+      item.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 70}ms`);
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+
+    animatedItems.forEach((item) => revealObserver.observe(item));
+
+    const updateScrollState = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      root.style.setProperty('--scroll-progress', progress.toFixed(4));
+      root.style.setProperty('--scroll-shift', `${Math.round(window.scrollY * -0.08)}px`);
+    };
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+
+    setLanguage('fr');
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

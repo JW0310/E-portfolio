@@ -1,14 +1,14 @@
-/* Contenu commun aux quatre maquettes. Tout est réel (repris des fiches projets validées).
-   Chaque maquette charge ce fichier avec <script src="contenu.js"></script> et lit window.CONTENU. */
+/* Contenu du site. Tout est réel (repris des fiches projets validées).
+   index.html et projet.html chargent ce fichier et lisent window.CONTENU. */
 window.CONTENU = {
   personne: {
     nom: "Justin Walme",
     accroche: "Je rends les données lisibles, pour que les équipes décident mieux.",
     presentation: "Étudiant en Master Management des Systèmes d'Information et des Données (MSID) à l'EMLV, alternant contrôleur de gestion sociale, axé data et IA, chez ITME au sein du Groupement Les Mousquetaires. Après un BUT Science des données, je relie la technique à la décision : nettoyer, structurer, mesurer, visualiser, puis expliquer.",
     vise: "Analyste people analytics, contrôleur de gestion sociale data ou consultant BI RH (SIRH décisionnel).",
-    photo: "../../Image/justin-portrait-2026.jpg",
-    cv: "../../document/CV_Justin_WALME.pdf",
-    cvEn: "../../document/CV_Justin_WALME_Anglais.pdf",
+    photo: "Image/justin-portrait-2026.jpg",
+    cv: "document/CV_Justin_WALME.pdf",
+    cvEn: "document/CV_Justin_WALME_Anglais.pdf",
     langues: "Français, anglais",
     passions: [
       { nom: "Sneakers", texte: "Le design, la culture et le souci du détail." },
@@ -85,7 +85,7 @@ window.CONTENU = {
       resultat: "Quatre tableaux de bord livrés.",
       limite: "Ce sont des réalisations visuelles, sans conclusions écrites.",
       chiffre: { valeur: 281805, affiche: "281 805", legende: "relevés Bitcoin traités" },
-      image: "../../Image/BTC page 1.png", images: ["../../Image/BTC page 1.png", "../../Image/nba_dashboard2.JPG", "../../Image/Inser pro page 1.png", "../../Image/SNCF-p1.jpeg"]
+      image: null
     },
     {
       id: "deep", titre: "Deep learning, des vins aux images", cadre: "BUT 3, en équipe", date: "2026",
@@ -188,8 +188,8 @@ window.CONTENU.details = {
       "Pistes : un score global, le transport, la sécurité."
     ],
     visuels: [
-      { src: "../../Image/projets/villes-comparaison.jpg", alt: "Application de comparaison de villes : page Comparaison, Abbeville face à Agde" },
-      { src: "../../Image/projets/villes-logement.jpg", alt: "Application de comparaison de villes : page Logement, évolution du prix au mètre carré" }
+      { src: "Image/projets/villes-comparaison.jpg", alt: "Application de comparaison de villes : page Comparaison, Abbeville face à Agde" },
+      { src: "Image/projets/villes-logement.jpg", alt: "Application de comparaison de villes : page Logement, évolution du prix au mètre carré" }
     ]
   },
   steam: {
@@ -240,12 +240,12 @@ window.CONTENU.details = {
       "Le tableau de bord Bitcoin n'est pas un conseil financier."
     ],
     visuels: [
-      { src: "../../Image/projets/bitcoin-1.jpg", alt: "Tableau de bord Bitcoin, page Chiffres clés" },
-      { src: "../../Image/projets/bitcoin-3.jpg", alt: "Tableau de bord Bitcoin, page Risque et volatilité" },
-      { src: "../../Image/projets/insertion-1.jpg", alt: "Tableau de bord Insertion professionnelle post master, page Chiffres clés" },
-      { src: "../../Image/projets/insertion-2.jpg", alt: "Tableau de bord Insertion professionnelle post master, détail par discipline" },
-      { src: "../../Image/projets/nba-1.jpg", alt: "Tableau de bord NBA, analyse des équipes et carte des ratios victoires sur défaites" },
-      { src: "../../Image/projets/nba-2.jpg", alt: "Tableau de bord NBA, comparaison de deux équipes" }
+      { src: "Image/projets/bitcoin-1.jpg", alt: "Tableau de bord Bitcoin, page Chiffres clés" },
+      { src: "Image/projets/bitcoin-3.jpg", alt: "Tableau de bord Bitcoin, page Risque et volatilité" },
+      { src: "Image/projets/insertion-1.jpg", alt: "Tableau de bord Insertion professionnelle post master, page Chiffres clés" },
+      { src: "Image/projets/insertion-2.jpg", alt: "Tableau de bord Insertion professionnelle post master, détail par discipline" },
+      { src: "Image/projets/nba-1.jpg", alt: "Tableau de bord NBA, analyse des équipes et carte des ratios victoires sur défaites" },
+      { src: "Image/projets/nba-2.jpg", alt: "Tableau de bord NBA, comparaison de deux équipes" }
     ]
   },
   deep: {

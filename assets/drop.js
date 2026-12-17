@@ -1,5 +1,5 @@
 /* Socle commun du « drop » : coloris des paires, relief (la paire sort du cadre) et liens vers les pages projet.
-   Partagé par 2-drop.html et projet.html. Les textes restent dans contenu.js. */
+   Partagé par index.html et projet.html. Les textes restent dans contenu.js. */
 (function(){
   var COLORIS = {
     clubs:      { modele:"Air Jordan 4 PSG",  nom:"Blanc, bordeaux, gris", bg:"#5E1A2B", fg:"#FFFFFF" },
@@ -28,7 +28,7 @@
     dashboards: { f:"dashboards-nb990",     b:[.044,.265,.958,.754], fond:"#9DA0A5", c:.51 },
     deep:       { f:"deep-dunk-travis",     b:[.091,.370,.917,.907], fond:"#583622", c:.56 }
   };
-  var IMG = "../../Image/drop/";
+  var IMG = "Image/drop/";
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function pc(v){ return (v*100).toFixed(2) + "%"; }
@@ -39,9 +39,10 @@
     if (!r) return "";
     var l = r.b[0], t = r.b[1], w = r.b[2]-r.b[0], h = r.b[3]-r.b[1];
     var det = IMG + "detoure/" + r.f + ".webp";
+    /* URL absolue : dans une variable CSS, un chemin relatif se résout depuis assets/drop.css. */
     var style = "--l:"+pc(l)+";--t:"+pc(t)+";--w:"+pc(w)+";--h:"+pc(h)+
       ";--mx:"+pc(l/(1-w))+";--my:"+pc(t/(1-h))+";--c:"+r.c+";--fond:"+r.fond+
-      ";--trait:"+(cw.fg||"#000")+";--masque:url('"+det+"')";
+      ";--trait:"+(cw.fg||"#000")+";--masque:url('"+new URL(det, document.baseURI).href+"')";
     return '<div class="relief ' + (classe||"") + '" style="' + style + '">' +
       '<div class="relief-scene">' +
         '<div class="relief-cadre"><img class="relief-photo" src="' + IMG + r.f + '.jpg" alt="" loading="lazy"></div>' +

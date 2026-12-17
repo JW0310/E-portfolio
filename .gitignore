@@ -1,3 +1,9 @@
 .DS_Store
 .Rhistory
 __pycache__/
+
+# Essais locaux de l'ancien site, trop lourds pour le dépôt
+Archives/ancien-site/Image/Test vidéo firefly.mp4
+Archives/ancien-site/Image/Vidéo_scroll*.mp4
+Archives/ancien-site/Image/Collé *.png
+Image/justin-portrait-2026.png

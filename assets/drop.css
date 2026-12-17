@@ -1,5 +1,5 @@
 /* Socle commun du « drop » : polices, tokens, en-tête, stickers, étiquettes, relief des paires.
-   Partagé par 2-drop.html et projet.html. */
+   Partagé par index.html et projet.html. */
 @font-face{font-family:"Nunito Sans";src:url("polices/nunito-sans-var.woff2") format("woff2");font-weight:200 1000;font-stretch:75%;font-style:normal;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url("polices/hanken-grotesk-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"D-DIN";src:url("polices/d-din-bold.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
