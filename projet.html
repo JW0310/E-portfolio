@@ -232,8 +232,6 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   page.querySelectorAll(".sticker").forEach(function(st){ VIVANT.fuir(st); });
   VIVANT.trainee();
   if (d.visuels && d.visuels.length) VIVANT.lampe(page.querySelector(".relief"), d.visuels[0]);
-  if (DROP.MODELES[p.id]) import("./assets/paires3d.js").then(function(m){ m.monter(page.querySelector(".relief"), p.id); })
-    .catch(function(e){ console.warn("3D indisponible, la photo reste :", e && e.message); });
 })();
 </script>
 </body>
