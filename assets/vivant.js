@@ -226,5 +226,28 @@
     b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
   };
 
+  /* ---------- La lampe ----------
+     Sous la photo de studio, une vraie capture du projet. Le pointeur (ou le doigt)
+     l'éclaire d'un disque de lumière ; hors du relief, la lampe s'éteint. */
+  V.lampe = function(relief, image){
+    if (!relief || !image || V.calme) return;
+    var cadre = relief.querySelector(".relief-cadre");
+    if (!cadre) return;
+    var img = document.createElement("img");
+    img.className = "lampe"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+    img.src = encodeURI(image.src);
+    cadre.appendChild(img);
+    var allume = false, lx = "", ly = "";
+    V.chaqueImage(function(){
+      var r = cadre.getBoundingClientRect(), p = V.pointeur;
+      var dedans = p.actif && p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom;
+      if (dedans) {
+        var x = (p.x - r.left).toFixed(0) + "px", y = (p.y - r.top).toFixed(0) + "px";
+        if (x !== lx || y !== ly) { lx = x; ly = y; img.style.setProperty("--lx", x); img.style.setProperty("--ly", y); }
+      }
+      if (dedans !== allume) { allume = dedans; img.classList.toggle("allumee", dedans); }
+    });
+  };
+
   window.VIVANT = V;
 })();

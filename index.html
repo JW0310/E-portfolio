@@ -494,6 +494,12 @@
 
   DROP.animer(track);
 
+  /* La lampe : sous la paire, une capture réelle du projet, quand il en a */
+  C.projets.forEach(function(p, i){
+    var d = C.details && C.details[p.id];
+    if (d && d.visuels && d.visuels.length) VIVANT.lampe(panneaux[i].querySelector(".relief"), d.visuels[0]);
+  });
+
   /* Collection verticale (mobile) : la coupe passe à l'entrée de chaque paire */
   var ioCoupe = new IntersectionObserver(function(es){
     es.forEach(function(e){

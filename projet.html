@@ -231,6 +231,7 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   VIVANT.elastique(document.getElementById("titre"), { max: 110 });
   page.querySelectorAll(".sticker").forEach(function(st){ VIVANT.fuir(st); });
   VIVANT.trainee();
+  if (d.visuels && d.visuels.length) VIVANT.lampe(page.querySelector(".relief"), d.visuels[0]);
 })();
 </script>
 </body>
