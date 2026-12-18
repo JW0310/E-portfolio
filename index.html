@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Justin Walme, le drop</title>
 <meta name="description" content="Justin Walme, data et BI : parcours, six projets de données présentés comme une collection, et ce qui occupe le reste du temps.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Justin Walme">
+<meta property="og:title" content="Justin Walme, le drop">
+<meta property="og:description" content="Justin Walme, data et BI : parcours, six projets de données présentés comme une collection, et ce qui occupe le reste du temps.">
+<meta property="og:image" content="https://e-portfolio-justin-walme.netlify.app/Image/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Justin Walme, data et BI : la collection 26/27">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/polices/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/polices/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -250,6 +259,7 @@
 <body>
 <script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 
+<a class="evite" href="#contenu">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="#accueil" aria-label="Justin Walme, retour à l'accueil">JW</a>
   <nav aria-label="Sections">
@@ -261,7 +271,7 @@
   </nav>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
   <!-- ACCUEIL -->
   <section class="hero" id="accueil" aria-labelledby="nom">
     <h1 class="hero-nom display" id="nom">
@@ -270,7 +280,7 @@
       <span class="ligne l2" aria-hidden="true"><span data-split>Walme</span></span>
     </h1>
     <figure class="hero-portrait photo-reelle" id="portrait">
-      <img id="photo" alt="Portrait de Justin Walme">
+      <img id="photo" alt="Portrait de Justin Walme" width="800" height="800">
       <span class="tag">Look 01, saison 26/27</span>
     </figure>
     <span class="sticker stamp" id="st-hero">Saison 26/27<small>Master MSID</small></span>
@@ -495,7 +505,7 @@
     var a = el("article","look");
     a.innerHTML =
       '<div class="nb" style="--cw:' + L.cw + '">' +
-        '<img class="paire" src="Image/drop/' + L.img + '" alt="' + esc(L.alt) + '" loading="lazy">' +
+        '<img class="paire" src="Image/drop/' + L.img + '" alt="' + esc(L.alt) + '" width="900" height="1200" loading="lazy">' +
         '<span class="sticker stamp" style="position:absolute;top:1rem;right:1rem;width:5.6rem;font-size:.95rem;--r:' + L.r + '">Look ' + String(i+2).padStart(2,"0") + '</span>' +
       '</div>' +
       '<h3>' + esc(ps.nom) + '</h3><p>' + esc(ps.texte) + '</p>';

@@ -93,3 +93,8 @@ a{color:inherit}
   .relief-scene,.relief-sujet{transition:none!important;animation:none!important}
   .relief .relief-sujet{transform:translateZ(110px) translateY(-5%);filter:drop-shadow(0 30px 24px rgba(0,0,0,.42))}
 }
+
+/* Lien d'évitement : invisible jusqu'au premier Tab */
+.evite{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.7rem 1rem;background:var(--accent);color:#fff;font-family:var(--f-etiq);font-weight:700;text-decoration:none}
+.evite:focus{top:1rem}
+main:focus{outline:none}

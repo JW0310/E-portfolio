@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://e-portfolio-justin-walme.netlify.app/sitemap.xml
