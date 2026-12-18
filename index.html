@@ -649,6 +649,10 @@
   /* ---------- Vivant : titres élastiques ---------- */
   VIVANT.elastique($(".hero-nom"), { max: 100, rayon: 260 });
   ["#t-saison", "#t-collection", "#t-acote", "#t-contact"].forEach(function(s){ VIVANT.elastique($(s)); });
+  /* stickers qui fuient, bouton d'envoi aimanté, traînée du curseur */
+  document.querySelectorAll(".sticker").forEach(function(st){ VIVANT.fuir(st); });
+  VIVANT.aimanter($(".formulaire button[type=submit]"));
+  VIVANT.trainee();
 
   window.addEventListener("resize", mesurer);
   mqH.addEventListener("change", mesurer);

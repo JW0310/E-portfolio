@@ -110,5 +110,85 @@
     });
   };
 
+  /* ---------- Décor qui fuit, bouton aimanté ----------
+     Les deux agissent sur la propriété CSS `translate`, indépendante de `transform`
+     et de `rotate` : le tampon et l'inclinaison des stickers restent intacts. */
+  var FOCUSABLE = "a, button, input, textarea, select, [tabindex]";
+  function deplacer(el, calcul){
+    var ox = 0, oy = 0;
+    V.chaqueImage(function(dt){
+      if (V.calme) { if (ox || oy) { ox = oy = 0; el.style.translate = ""; } return; }
+      var r = el.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - ox, cy = r.top + r.height / 2 - oy;     /* centre au repos */
+      var c = calcul(cx, cy, r);
+      var v = c.vite ? 0.45 : 0.16;
+      var nx = vers(ox, c.x, v, dt), ny = vers(oy, c.y, v, dt);
+      if (Math.abs(nx) < 0.05 && Math.abs(ny) < 0.05 && !c.x && !c.y) nx = ny = 0;
+      if (nx !== ox || ny !== oy) {
+        ox = nx; oy = ny;
+        el.style.translate = (ox || oy) ? ox.toFixed(1) + "px " + oy.toFixed(1) + "px" : "";
+      }
+    });
+  }
+
+  V.fuir = function(el, opts){
+    if (!el || V.calme) return;
+    if (el.matches(FOCUSABLE) || el.querySelector(FOCUSABLE)) {
+      console.error("VIVANT.fuir : un élément interactif ne doit pas fuir", el); return;
+    }
+    opts = opts || {};
+    var rayon = opts.rayon || 140, max = opts.max || 60;
+    deplacer(el, function(cx, cy, r){
+      var p = V.pointeur;
+      if (!p.actif) return { x: 0, y: 0 };
+      var portee = rayon + Math.max(r.width, r.height) / 2;
+      var dx = cx - p.x, dy = cy - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (d > portee) return { x: 0, y: 0 };
+      var f = max * lisse(1 - d / portee);
+      return { x: dx / d * f, y: dy / d * f, vite: p.type === "touch" };
+    });
+  };
+
+  V.aimanter = function(el, opts){
+    if (!el || V.calme || !V.fin) return;
+    opts = opts || {};
+    var rayon = opts.rayon || 90, max = opts.max || 10;
+    deplacer(el, function(cx, cy, r){
+      var p = V.pointeur;
+      if (!p.actif || p.type !== "mouse") return { x: 0, y: 0 };
+      var dx = p.x - cx, dy = p.y - cy, d = Math.sqrt(dx * dx + dy * dy);
+      if (d > rayon + Math.max(r.width, r.height) / 2) return { x: 0, y: 0 };
+      var x = dx * 0.25, y = dy * 0.25, n = Math.sqrt(x * x + y * y);
+      if (n > max) { x = x / n * max; y = y / n * max; }
+      return { x: x, y: y };
+    });
+  };
+
+  /* ---------- Traînée bleue du curseur (souris seulement) ---------- */
+  V.trainee = function(){
+    if (V.calme || !V.fin || document.querySelector("canvas.trainee")) return;
+    var c = document.createElement("canvas");
+    c.className = "trainee"; c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    var ctx = c.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), points = [], dx = null, dy = null;
+    function taille(){ c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    taille(); window.addEventListener("resize", taille);
+    V.chaqueImage(function(dt, t){
+      var p = V.pointeur;
+      if (p.actif && p.type === "mouse" && (p.x !== dx || p.y !== dy)) {
+        dx = p.x; dy = p.y; points.push({ x: p.x, y: p.y, t: t });
+        if (points.length > 14) points.shift();
+      }
+      while (points.length && t - points[0].t > 300) points.shift();
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = 0; i < points.length; i++) {
+        var a = 1 - (t - points[i].t) / 300;
+        ctx.globalAlpha = a * 0.85;
+        ctx.fillStyle = "#2340FF";
+        ctx.beginPath(); ctx.arc(points[i].x, points[i].y, 3 + 7 * a, 0, 6.2832); ctx.fill();
+      }
+    });
+  };
+
   window.VIVANT = V;
 })();

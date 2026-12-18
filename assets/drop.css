@@ -101,3 +101,6 @@ main:focus{outline:none}
 
 /* Typographie élastique : les mots ne se coupent pas entre deux lettres */
 .el-mot{white-space:nowrap}
+
+/* Traînée du curseur : au-dessus de tout, jamais cliquable */
+canvas.trainee{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
