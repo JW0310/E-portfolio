@@ -237,11 +237,14 @@
     img.className = "lampe"; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
     img.src = encodeURI(image.src);
     cadre.appendChild(img);
-    var allume = false, lx = "", ly = "";
-    V.chaqueImage(function(){
+    var allume = false, lx = "", ly = "", touche = -1e9;
+    V.chaqueImage(function(dt, t){
       var r = cadre.getBoundingClientRect(), p = V.pointeur;
-      var dedans = p.actif && p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom;
-      if (dedans) {
+      var sous = p.actif && p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom;
+      /* au doigt, la lampe reste allumée 2 s après le toucher, le temps de voir ce qu'elle révèle */
+      if (sous && p.type !== "mouse") touche = t;
+      var dedans = sous || (p.type !== "mouse" && t - touche < 2000);
+      if (sous) {
         var x = (p.x - r.left).toFixed(0) + "px", y = (p.y - r.top).toFixed(0) + "px";
         if (x !== lx || y !== ly) { lx = x; ly = y; img.style.setProperty("--lx", x); img.style.setProperty("--ly", y); }
       }
