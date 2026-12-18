@@ -107,3 +107,13 @@ canvas.trainee{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:no
 
 /* Texte qui s'écrit : la suite attend, invisible, à sa place */
 .fantome{visibility:hidden}
+
+/* Coupe franche : la bande entre, couvre, puis disparaît d'un coup */
+.coupe{position:absolute;inset:0;z-index:30;pointer-events:none;clip-path:inset(0 100% 0 0)}
+.coupe.on{animation:coupe .45s cubic-bezier(.7,0,.3,1)}
+@keyframes coupe{
+  0%{clip-path:inset(0 100% 0 0)}
+  70%,99.9%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(0 0 0 100%)}
+}
+@media (prefers-reduced-motion:reduce){.coupe{display:none}}

@@ -212,5 +212,19 @@
     io.observe(el);
   };
 
+  /* ---------- Coupe franche ----------
+     Une bande de la couleur d'arrivée balaie le conteneur de gauche à droite, puis disparaît d'un coup. */
+  V.coupe = function(conteneur, couleur){
+    if (!conteneur || V.calme) return;
+    var b = conteneur.querySelector(":scope > .coupe");
+    if (!b) {
+      b = document.createElement("div");
+      b.className = "coupe"; b.setAttribute("aria-hidden", "true");
+      conteneur.appendChild(b);
+    }
+    b.style.backgroundColor = couleur;
+    b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+  };
+
   window.VIVANT = V;
 })();

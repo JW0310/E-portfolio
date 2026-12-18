@@ -494,6 +494,14 @@
 
   DROP.animer(track);
 
+  /* Collection verticale (mobile) : la coupe passe à l'entrée de chaque paire */
+  var ioCoupe = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting && !horizontal) VIVANT.coupe(e.target, e.target.style.getPropertyValue("--bg"));
+    });
+  }, { threshold: 0.35 });
+  panneaux.forEach(function(pn){ ioCoupe.observe(pn); });
+
   /* ---------- À côté ---------- */
   var LOOKS = [
     { cw:"#E9E4DA", r:"-4deg", img:"look-sneakers-aj1.jpg", alt:"Paire d'Air Jordan 1 High « Hyper Royal », daim bleu ciel et cuir blanc, sur fond beige" },
@@ -548,6 +556,7 @@
   function activer(i){
     if (i === actif) return;
     actif = i;
+    if (i >= 0 && horizontal) VIVANT.coupe(pin, COLORIS[C.projets[i].id].bg);
     panneaux.forEach(function(p, k){
       var on = k === i;
       p.classList.toggle("actif", on);
