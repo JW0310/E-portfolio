@@ -30,7 +30,7 @@
   };
   /* Modèles 3D (fichiers .glb dans Image/drop/3d/), par projet. Vide : la photo détourée s'affiche.
      Plusieurs noms = plusieurs chaussures côte à côte (City Series : München et Berlin). */
-  var MODELES = {};
+  var MODELES = { deep: ["deep-dunk-travis"] };
   var IMG = "Image/drop/";
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
