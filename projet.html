@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projet, Justin Walme</title>
 <meta name="description" content="Fiche complète d'un projet de données de Justin Walme : contexte, démarche, résultats et limites.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Justin Walme">
+<meta property="og:title" content="Projet, Justin Walme">
+<meta property="og:description" content="Fiche complète d'un projet de données de Justin Walme : contexte, démarche, résultats et limites.">
+<meta property="og:image" content="https://e-portfolio-justin-walme.netlify.app/Image/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Justin Walme, data et BI : la collection 26/27">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/polices/nunito-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/polices/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -102,6 +111,7 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
 <body>
 <script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
 
+<a class="evite" href="#page">Aller au contenu</a>
 <header class="top">
   <a class="logo" href="index.html#accueil" aria-label="Justin Walme, retour à l'accueil">JW</a>
   <nav aria-label="Sections">
@@ -112,10 +122,11 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   </nav>
 </header>
 
-<main id="page"></main>
+<main id="page" tabindex="-1"></main>
 
 <script src="assets/contenu.js"></script>
 <script src="assets/drop.js"></script>
+<script src="assets/vivant.js"></script>
 <script>
 (function(){
   var C = window.CONTENU, esc = DROP.esc;
@@ -132,6 +143,7 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   var p = projets[i], d = (C.details && C.details[p.id]) || {}, cw = DROP.COLORIS[p.id] || { bg:"#fff", fg:"#000" };
   var n = projets.length, num = function(k){ return String(k+1).padStart(2,"0"); };
   document.title = p.titre + ", Justin Walme";
+  document.querySelector('meta[property="og:title"]').setAttribute("content", document.title);
   document.body.style.setProperty("--bg", cw.bg);
   document.body.style.setProperty("--fg", cw.fg);
 
@@ -184,7 +196,7 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   if (d.limites && d.limites.length) corps += bloc("Défauts connus", "Ce que le projet ne dit pas",
     '<div class="defauts"><div class="tete"><span>Défauts connus</span><span>' + d.limites.length + '</span></div><ul>' + d.limites.map(li).join("") + '</ul></div>');
   if (d.visuels && d.visuels.length) corps += bloc("Visuels", "Captures du rendu", '<div class="galerie">' + d.visuels.map(function(v){
-    return '<figure><a href="' + esc(v.src) + '" target="_blank" rel="noopener"><img src="' + esc(v.src) + '" alt="' + esc(v.alt) + '" loading="lazy"><span class="sr"> (ouvrir en grand, nouvel onglet)</span></a><figcaption>' + esc(v.alt) + '</figcaption></figure>';
+    return '<figure><a href="' + esc(v.src) + '" target="_blank" rel="noopener"><img src="' + esc(v.src) + '" alt="' + esc(v.alt) + '" width="' + (/villes-/.test(v.src) ? 1456 : 1600) + '" height="' + (/villes-/.test(v.src) ? 733 : 903) + '" loading="lazy"><span class="sr"> (ouvrir en grand, nouvel onglet)</span></a><figcaption>' + esc(v.alt) + '</figcaption></figure>';
   }).join("") + '</div>');
 
   var prec = projets[(i-1+n)%n], suiv = projets[(i+1)%n];
@@ -216,6 +228,10 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   }, { threshold: .3 });
   document.querySelectorAll(".stamp, .barres").forEach(function(e){ io.observe(e); });
   DROP.animer(page);
+  VIVANT.elastique(document.getElementById("titre"), { max: 110 });
+  page.querySelectorAll(".sticker").forEach(function(st){ VIVANT.fuir(st); });
+  VIVANT.trainee();
+  if (d.visuels && d.visuels.length) VIVANT.lampe(page.querySelector(".relief"), d.visuels[0]);
 })();
 </script>
 </body>

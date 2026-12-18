@@ -93,3 +93,34 @@ a{color:inherit}
   .relief-scene,.relief-sujet{transition:none!important;animation:none!important}
   .relief .relief-sujet{transform:translateZ(110px) translateY(-5%);filter:drop-shadow(0 30px 24px rgba(0,0,0,.42))}
 }
+
+/* Lien d'évitement : invisible jusqu'au premier Tab */
+.evite{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.7rem 1rem;background:var(--accent);color:#fff;font-family:var(--f-etiq);font-weight:700;text-decoration:none}
+.evite:focus{top:1rem}
+main:focus{outline:none}
+
+/* Typographie élastique : les mots ne se coupent pas entre deux lettres */
+.el-mot{white-space:nowrap}
+
+/* Traînée du curseur : au-dessus de tout, jamais cliquable */
+canvas.trainee{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+
+/* Texte qui s'écrit : la suite attend, invisible, à sa place */
+.fantome{visibility:hidden}
+
+/* Coupe franche : la bande entre, couvre, puis disparaît d'un coup */
+.coupe{position:absolute;inset:0;z-index:30;pointer-events:none;clip-path:inset(0 100% 0 0)}
+.coupe.on{animation:coupe .45s cubic-bezier(.7,0,.3,1)}
+@keyframes coupe{
+  0%{clip-path:inset(0 100% 0 0)}
+  70%,99.9%{clip-path:inset(0 0 0 0)}
+  100%{clip-path:inset(0 0 0 100%)}
+}
+@media (prefers-reduced-motion:reduce){.coupe{display:none}}
+
+/* La lampe : une capture du projet, éclairée par un disque qui suit le pointeur */
+.relief-cadre .lampe{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top left;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s;
+  -webkit-mask-image:radial-gradient(circle 120px at var(--lx,50%) var(--ly,50%),#000 60%,transparent);
+  mask-image:radial-gradient(circle 120px at var(--lx,50%) var(--ly,50%),#000 60%,transparent)}
+.relief-cadre .lampe.allumee{opacity:1}
+@media (prefers-reduced-motion:reduce){.relief-cadre .lampe{display:none}}

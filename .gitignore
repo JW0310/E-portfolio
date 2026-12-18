@@ -7,3 +7,9 @@ Archives/ancien-site/Image/Test vidéo firefly.mp4
 Archives/ancien-site/Image/Vidéo_scroll*.mp4
 Archives/ancien-site/Image/Collé *.png
 Image/justin-portrait-2026.png
+
+# Tests et espace de travail
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+.superpowers/
