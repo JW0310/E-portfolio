@@ -28,6 +28,9 @@
     dashboards: { f:"dashboards-nb990",     b:[.044,.265,.958,.754], fond:"#9DA0A5", c:.51 },
     deep:       { f:"deep-dunk-travis",     b:[.091,.370,.917,.907], fond:"#583622", c:.56 }
   };
+  /* Modèles 3D (fichiers .glb dans Image/drop/3d/), par projet. Vide : la photo détourée s'affiche.
+     Plusieurs noms = plusieurs chaussures côte à côte (City Series : München et Berlin). */
+  var MODELES = {};
   var IMG = "Image/drop/";
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -83,5 +86,5 @@
     });
   }
 
-  window.DROP = { COLORIS:COLORIS, MATIERE:MATIERE, RELIEF:RELIEF, relief:relief, animer:animer, esc:esc };
+  window.DROP = { COLORIS:COLORIS, MATIERE:MATIERE, RELIEF:RELIEF, MODELES:MODELES, relief:relief, animer:animer, esc:esc };
 })();

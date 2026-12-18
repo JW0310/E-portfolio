@@ -500,6 +500,18 @@
     if (d && d.visuels && d.visuels.length) VIVANT.lampe(panneaux[i].querySelector(".relief"), d.visuels[0]);
   });
 
+  /* Paires en 3D : le moteur ne se charge qu'à l'approche de la collection, et seulement s'il y a des modèles */
+  if (Object.keys(DROP.MODELES).length) {
+    var io3d = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return;
+      io3d.disconnect();
+      import("./assets/paires3d.js").then(function(m){
+        C.projets.forEach(function(p, i){ if (DROP.MODELES[p.id]) m.monter(panneaux[i].querySelector(".relief"), p.id); });
+      }).catch(function(e){ console.warn("3D indisponible, les photos restent :", e && e.message); });
+    }, { rootMargin: "800px 0px" });
+    io3d.observe($("#collection"));
+  }
+
   /* Collection verticale (mobile) : la coupe passe à l'entrée de chaque paire */
   var ioCoupe = new IntersectionObserver(function(es){
     es.forEach(function(e){
