@@ -372,6 +372,7 @@
 
 <script src="assets/contenu.js"></script>
 <script src="assets/drop.js"></script>
+<script src="assets/vivant.js"></script>
 <script>
 (function(){
   "use strict";
@@ -643,7 +644,6 @@
       });
     }
     tick();
-    requestAnimationFrame(boucle);
   }
 
   window.addEventListener("resize", mesurer);
@@ -651,7 +651,7 @@
   reduit.addEventListener("change", mesurer);
   window.addEventListener("load", mesurer);
   mesurer();
-  requestAnimationFrame(boucle);
+  VIVANT.chaqueImage(boucle);
 
   /* Navigation clavier dans la collection : le focus entre dans un panneau, on fait défiler jusqu'à lui */
   track.addEventListener("focusin", function(e){
