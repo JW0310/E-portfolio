@@ -430,7 +430,7 @@
     li.innerHTML =
       '<div class="num"><b>' + String(i+1).padStart(2,"0") + '</b>' + esc(e.quand) + '</div>' +
       '<div><h3>' + esc(e.quoi) + '</h3><p class="ou">' + esc(e.ou) + '</p></div>' +
-      '<p>' + esc(e.detail) + '</p>';
+      '<p class="detail">' + esc(e.detail) + '</p>';
     drops.appendChild(li);
   });
 
@@ -653,6 +653,7 @@
   document.querySelectorAll(".sticker").forEach(function(st){ VIVANT.fuir(st); });
   VIVANT.aimanter($(".formulaire button[type=submit]"));
   VIVANT.trainee();
+  document.querySelectorAll("#drops .detail").forEach(function(p){ VIVANT.ecrire(p); });
 
   window.addEventListener("resize", mesurer);
   mqH.addEventListener("change", mesurer);

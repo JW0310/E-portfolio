@@ -104,3 +104,6 @@ main:focus{outline:none}
 
 /* Traînée du curseur : au-dessus de tout, jamais cliquable */
 canvas.trainee{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+
+/* Texte qui s'écrit : la suite attend, invisible, à sa place */
+.fantome{visibility:hidden}

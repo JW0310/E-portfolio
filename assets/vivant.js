@@ -190,5 +190,27 @@
     });
   };
 
+  /* ---------- Texte qui s'écrit ----------
+     La partie déjà écrite est visible, le reste est là mais invisible : la mise en page ne bouge pas.
+     Le texte complet reste dans un span.sr pour les lecteurs d'écran. */
+  V.ecrire = function(el, opts){
+    if (!el || V.calme) return;
+    var duree = (opts && opts.duree) || 1000, texte = el.textContent;
+    var esc = function(t){ return t.replace(/[&<>]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]; }); };
+    el.innerHTML = '<span class="sr">' + esc(texte) + '</span><span aria-hidden="true"><span class="ecrit"></span><span class="fantome">' + esc(texte) + '</span></span>';
+    var ecrit = el.querySelector(".ecrit"), fantome = el.querySelector(".fantome");
+    var io = new IntersectionObserver(function(es){
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var debut = 0, n = 0, stop = V.chaqueImage(function(dt, t){
+        if (!debut) debut = t;
+        var m = Math.min(texte.length, Math.ceil((t - debut) / duree * texte.length));
+        if (m !== n) { n = m; ecrit.textContent = texte.slice(0, n); fantome.textContent = texte.slice(n); }
+        if (n >= texte.length) stop();
+      });
+    }, { threshold: 0.4 });
+    io.observe(el);
+  };
+
   window.VIVANT = V;
 })();
