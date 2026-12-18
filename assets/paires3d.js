@@ -12,7 +12,9 @@ import {
 const V = window.VIVANT;
 const DOSSIER = new URL("../Image/drop/3d/", import.meta.url);
 const ECART = 0.15;                 /* entre deux chaussures d'une même paire (City Series) */
-const ANGLE_REPOS = -0.55;          /* vue de trois quarts, comme sur les photos */
+const ANGLE_REPOS = -2.2;           /* pointe vers l'avant-gauche, comme sur les photos */
+const RECUL = 1.3;                  /* la paire occupe la place de la photo, sans déborder */
+const HAUTEUR = 0.18;               /* caméra un peu au-dessus, comme l'objectif du photographe */
 const TOUR = Math.PI * 2;
 
 export function peut3D(){
@@ -81,8 +83,11 @@ export function monter(relief, id){
     r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     r.outputColorSpace = SRGBColorSpace; r.toneMapping = ACESFilmicToneMapping;
     const scene = new Scene();
-    scene.add(new HemisphereLight(0xffffff, 0x3a3a3a, 1.7));
-    const soleil = new DirectionalLight(0xfff0dc, 2.4); soleil.position.set(2, 4, 3); scene.add(soleil);
+    r.toneMappingExposure = 1.15;
+    /* Studio chaud comme les photos : lumière principale en haut à gauche, rebond brun du décor */
+    scene.add(new HemisphereLight(0xfff4e6, 0x6b4a30, 2.0));
+    const cle = new DirectionalLight(0xffffff, 2.2); cle.position.set(-3, 4, 3); scene.add(cle);
+    const appoint = new DirectionalLight(0xffe8d0, 0.8); appoint.position.set(3, 1, 2); scene.add(appoint);
     const pivot = new Group(); pivot.add(modele); pivot.add(ombre(new Box3().setFromObject(modele).getSize(new Vector3()).x));
     scene.add(pivot);
     const camera = new PerspectiveCamera(28, 1, 0.01, 50);
@@ -105,9 +110,9 @@ export function monter(relief, id){
   function cadrer(l, h){
     const c = rendu.camera, fovV = c.fov * Math.PI / 180;
     const fovH = 2 * Math.atan(Math.tan(fovV / 2) * (l / h));
-    const d = rendu.rayon / Math.sin(Math.min(fovV, fovH) / 2) * 1.02;
+    const d = rendu.rayon / Math.sin(Math.min(fovV, fovH) / 2) * RECUL;
     c.aspect = l / h;
-    c.position.set(0, rendu.centreY + d * 0.28, d);
+    c.position.set(0, rendu.centreY + d * HAUTEUR, d);
     c.lookAt(0, rendu.centreY, 0);
     c.updateProjectionMatrix();
   }
@@ -122,7 +127,11 @@ export function monter(relief, id){
     const b = relief.getBoundingClientRect();
     const horizontal = document.documentElement.classList.contains("horizontal");
     const p = horizontal ? (b.left + b.width / 2) / innerWidth : (b.top + b.height / 2) / innerHeight;
-    const cible = ANGLE_REPOS + (0.5 - Math.max(-0.5, Math.min(1.5, p))) * TOUR;
+    /* Au repos face à l'objectif : au centre de l'écran dans la collection,
+       ou à la position d'arrivée si la paire est déjà entièrement visible (page projet) */
+    if (rendu.premier && etat.p0 === undefined)
+      etat.p0 = b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth ? p : 0.5;
+    const cible = ANGLE_REPOS + ((etat.p0 ?? 0.5) - Math.max(-0.5, Math.min(1.5, p))) * TOUR;
 
     /* Inclinaison vers le pointeur : ±25° autour de la verticale, ±15° vers l'avant */
     let iy = 0, ix = 0;
@@ -146,7 +155,22 @@ export function monter(relief, id){
     else minuterie = setTimeout(detruireRendu, 1500);
   }, { rootMargin: "100px" }).observe(relief);
 
-  Promise.all(noms.map(charger)).then(scenes => {
+  /* Photo de la boîte sans chaussures, pour ne pas laisser le trou du détourage derrière la 3D */
+  function photoVide(){
+    const r = window.DROP.RELIEF[id], cadre = relief.querySelector(".relief-cadre");
+    if (!r || !r.v || !cadre) return Promise.resolve();
+    const im = new Image();
+    im.className = "relief-vide"; im.alt = ""; im.src = new URL("../Image/drop/" + r.v + ".jpg", import.meta.url).href;
+    return im.decode().then(() => cadre.appendChild(im), () => {});
+  }
+
+  Promise.all([...noms.map(charger), photoVide()]).then(res => {
+    const scenes = res.slice(0, noms.length);
+    /* Sans carte d'environnement, un matériau métallique sort noir : on le rend mat */
+    scenes.forEach(s => s.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => {
+      if ("metalness" in m) m.metalness = 0;
+      if ("roughness" in m) m.roughness = Math.max(m.roughness, 0.6);
+    }); }));
     modele = assembler(scenes);
     if (visible) creerRendu();
   }).catch(err => {

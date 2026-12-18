@@ -110,3 +110,24 @@ test("projet.html : la paire passe en 3D", async ({ page }) => {
   await page.goto("/projet.html?id=deep");
   await expect(page.locator(".relief").first()).toHaveClass(/en-3d/, { timeout: 8000 });
 });
+
+test("en 3D, la photo de la boîte vide remplace la photo détourée", async ({ page }) => {
+  await avecModele(page);
+  await page.goto("/projet.html?id=deep");
+  const r = page.locator(".relief").first();
+  await expect(r).toHaveClass(/en-3d/, { timeout: 10000 });
+  const vide = r.locator("img.relief-vide");
+  await expect(vide).toHaveAttribute("src", /deep-dunk-travis-vide\.jpg$/);
+  await expect.poll(() => vide.evaluate(e => getComputedStyle(e).opacity)).toBe("1");
+  await expect.poll(() => r.locator(".relief-photo").evaluate(e => getComputedStyle(e).opacity)).toBe("0");
+});
+
+test("sans 3D, la photo de la boîte vide n'est ni chargée ni visible", async ({ page }) => {
+  const demandes = [];
+  page.on("request", q => demandes.push(q.url()));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projet.html?id=deep");
+  await page.waitForTimeout(1500);
+  expect(demandes.filter(u => /-vide\.jpg/.test(u))).toEqual([]);
+  await expect(page.locator(".relief .relief-photo").first()).toBeVisible();
+});

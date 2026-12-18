@@ -26,7 +26,7 @@
     villes:     { f:"villes-city-series",   b:[.046,.421,.954,.591], fond:"#3C5776", c:.515 },
     steam:      { f:"steam-chuck70",        b:[.136,.320,.886,.747], fond:"#D0C2AD", c:.51 },
     dashboards: { f:"dashboards-nb990",     b:[.044,.265,.958,.754], fond:"#9DA0A5", c:.51 },
-    deep:       { f:"deep-dunk-travis",     b:[.091,.370,.917,.907], fond:"#583622", c:.56 }
+    deep:       { f:"deep-dunk-travis",     b:[.091,.370,.917,.907], fond:"#583622", c:.56, v:"deep-dunk-travis-vide" }
   };
   /* Modèles 3D (fichiers .glb dans Image/drop/3d/), par projet. Vide : la photo détourée s'affiche.
      Plusieurs noms = plusieurs chaussures côte à côte (City Series : München et Berlin). */
