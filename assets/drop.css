@@ -98,3 +98,6 @@ a{color:inherit}
 .evite{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.7rem 1rem;background:var(--accent);color:#fff;font-family:var(--f-etiq);font-weight:700;text-decoration:none}
 .evite:focus{top:1rem}
 main:focus{outline:none}
+
+/* Typographie élastique : les mots ne se coupent pas entre deux lettres */
+.el-mot{white-space:nowrap}

@@ -228,6 +228,7 @@ h1{font-family:var(--f-display);font-weight:1000;text-transform:uppercase;font-s
   }, { threshold: .3 });
   document.querySelectorAll(".stamp, .barres").forEach(function(e){ io.observe(e); });
   DROP.animer(page);
+  VIVANT.elastique(document.getElementById("titre"), { max: 110 });
 })();
 </script>
 </body>

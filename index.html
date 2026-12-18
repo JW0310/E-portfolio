@@ -646,6 +646,10 @@
     tick();
   }
 
+  /* ---------- Vivant : titres élastiques ---------- */
+  VIVANT.elastique($(".hero-nom"), { max: 100, rayon: 260 });
+  ["#t-saison", "#t-collection", "#t-acote", "#t-contact"].forEach(function(s){ VIVANT.elastique($(s)); });
+
   window.addEventListener("resize", mesurer);
   mqH.addEventListener("change", mesurer);
   reduit.addEventListener("change", mesurer);
